@@ -12,8 +12,8 @@ copy of the note rules; repo `CLAUDE.md` files just point here.
 
 By the working directory's location:
 
-- `~/company/*` → `/Users/jtf01644/company/information/`
-- `~/personal/*` → `/Users/jtf01644/personal/information/`
+- `~/company/*` → `~/company/information/`
+- `~/personal/*` → `~/personal/information/`
 - anywhere else → ask which vault.
 - Vault folder missing → stop and say so. Never create it silently.
 

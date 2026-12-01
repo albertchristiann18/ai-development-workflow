@@ -6,9 +6,9 @@ Each kind of information has exactly one home. Never keep a second copy; link to
 |---|---|
 | Behaviour rules for Claude, all repos | `~/personal/ai-skills/rules/*.md` (symlinked into `~/.claude/rules/`) |
 | Own procedures / workflows | `~/personal/ai-skills/skills/`; third-party skills stay untouched |
-| Mistakes (Claude's and the user's) + what to do instead | `rules/mistakes.md`; company-specific → `/Users/jtf01644/company/information/Mistakes.md` |
+| Mistakes (Claude's and the user's) + what to do instead | `rules/mistakes.md`; company-specific → `~/company/information/Mistakes.md` |
 | Repo-specific conventions | that repo's `CLAUDE.md` / `.claude/rules/` |
-| Topic knowledge: decisions, findings, in-progress state | notes vault via the `note` skill — `/Users/jtf01644/personal/information/` or `/Users/jtf01644/company/information/` |
+| Topic knowledge: decisions, findings, in-progress state | notes vault via the `note` skill — `~/personal/information/` or `~/company/information/` |
 | Working drafts of one effort | `<repo>/.scratch/<effort>/`, a symlink to `<vault>/plans/<repo>/` so drafts are backed up with the vault |
 | Personal reporting/commit style | `~/.claude/CLAUDE.md` |
 
