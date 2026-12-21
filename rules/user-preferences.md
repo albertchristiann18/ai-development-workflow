@@ -43,6 +43,7 @@ Never restate a fact, finding or recommendation already given; name it and move 
 
 ## Commits and hand-over
 
+- Resolve the active task before closing it. If that task still needs an approval or decision, ask for it and wait. On completion, give the exact pasteable next command, including after a PR opens or merges. Above ~150k context, offer to save a checkpoint and hand over. When saying “Safe to clear,” always include the exact command for the work that can resume. List any separate pending approval as its own item. For `/dev`, use `$dev <Feature>` in Codex and `/dev <Feature>` in Claude Code. If nothing remains, write “No next step.”
 - Commit messages: subject, blank line, bullets only; never `Co-Authored-By` or AI attribution.
 - When the asked-for work looks finished, a ticket's PR is opened, the user moves to an unrelated task, context passes ~150k, or before suggesting a restart, compact or new session: use the `session-handover` skill (it asks first; hand over only on yes), never just "use a fresh session". Don't resume an old thread for new work.
 - Session budget at a boundary (a decision or build ticket, or a `/dev` stage, finishes): context under ~100k → continue the next one in this session; ~100k or more → hand over. This overrides skills' one-per-session caps (`/dev`, `wayfinder`). The ~150k mid-task hand-over still applies.
