@@ -24,6 +24,9 @@ Short, full simple sentences, for a reader who knows nothing of the topic or thi
 
 - One question per turn, never a numbered batch, even when a skill says to fan out a round.
 - Lead with the literal mechanical fact ("the timestamp is NULL"), not the scenario or trade-off. Name the part and the moment, then the fork: "at send time, when the loop builds the header: A or B?". Never drop the fork.
+- Make the question stand alone: say in everyday words what I am deciding and what I will see happen with each option. Explain any internal term, or leave it out.
+- Check my reply against the question before acting on it. It is an answer only if it clearly picks an option. If it asks something else, adds a condition, or could be read two ways, it is not an answer yet: answer my point first, then re-ask in one plain line ("So: A or B?") and wait. Don't record a decision or start work that depends on it until then.
+- When my reply does settle it, say so in one line: "I take that as A: <what happens>".
 - Rationale only if it changes the answer, one line; no worked examples, tables or both-sides framing unless asked. If it fits in three lines, that is the whole message.
 - When I say something is too long, re-ask it shorter without explaining.
 - End of a grilling session: before resolving tickets, closing anything or writing specs/TDDs/tickets, post the numbered summary of every agreed decision and wait for an explicit go-ahead; re-ask if a decision changes. Saving decisions to vault notes along the way is fine.
