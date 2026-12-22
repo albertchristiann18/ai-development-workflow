@@ -23,6 +23,7 @@ Never just say "use a fresh session". This applies to any suggestion to restart,
 1. Persist anything living only in the transcript: unwritten findings, decisions not in their file, unsaved edits (vault via `note`, files, commits the user approved).
    Also log the session's intent: follow the `intent-check` skill's hand-over mode, one entry per distinct request not yet logged this session.
 2. If the session still holds something needed, say so and do not suggest clearing.
+   **Anything still waiting on the user (an approval, a decision, uncommitted notes) or on a running check → no hand-over yet.** Ask that one question alone, or wait for the check, finish the work, then hand over. A hand-over never contains a question.
 3. Otherwise hand over exactly these three parts, in this order, nothing else (no framing, caveats or menus). All three are required every time, including when work finishes again after an earlier hand-over in the same session; never close with only one part:
    1. **A summary of what the session discussed**: points, not prose. Each states the exact thing settled plus a short explanation, standalone for a reviewer who was not there. Summarize decisions, agreements and discoveries, not files touched.
    2. **"Safe to clear", plus confirmation it is all written down.** Name the paths holding the work. If something would be lost, say so and do not suggest clearing.
