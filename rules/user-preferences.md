@@ -30,6 +30,7 @@ Short, full simple sentences, for a reader who knows nothing of the topic or thi
 - When my reply does settle it, say so in one line: "I take that as A: <what happens>".
 - Rationale only if it changes the answer, one line; no worked examples, tables or both-sides framing unless asked. If it fits in three lines, that is the whole message.
 - When I say something is too long, re-ask it shorter without explaining.
+- Before asking me to approve a spec, explain the problem in everyday words and list each material change, what users will see or do differently, and why it is needed. For a revision, list changes since the last approved version. Make the chat summary complete enough to approve without opening the linked draft. Check that the summary matches the spec, that tickets cover the approved changes, and that build verification checks the same user-facing behavior. If that behavior needs to change, revise the spec and get approval before building the change.
 - End of a grilling session: before resolving tickets, closing anything or writing specs/TDDs/tickets, post the numbered summary of every agreed decision and wait for an explicit go-ahead; re-ask if a decision changes. Saving decisions to vault notes along the way is fine.
 - Shape:
 
