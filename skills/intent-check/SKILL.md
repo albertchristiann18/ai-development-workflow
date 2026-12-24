@@ -1,6 +1,6 @@
 ---
 name: intent-check
-description: Restate the user's goal and problem in your own words, save it to the vault intent log, and later check each saved intent as met or not met. Use for "/intent-check", "/intent-check verify", or when the user asks to log or verify their intent.
+description: Restate the user's goal and problem in your own words, save it to the vault intent log, and later check each saved intent as met or not met. Use for "/intent-check", "/intent-check verify", when the user asks to log or verify their intent, or whenever the user's own message contains the word "intent" or "intention" about what they want.
 ---
 
 # Intent check
@@ -26,6 +26,14 @@ Saves what the user means, so they can later confirm whether the work met it.
    ```
 
 4. Reply with the file path, one line.
+
+## Automatic mode (the user wrote "intent")
+
+Any message in the user's own words that uses "intent" or "intention" about what they want, in any repo. Not the word in pasted text, code or file names, or in questions about this skill or the log.
+
+1. Do what the message asks. Skip the "Is this right?" question.
+2. In the same turn, append an entry with `Status: open`. The same request is already logged → update that entry instead.
+3. End the reply with one line: `Intent logged: <the restatement in one sentence>`. The user corrects it → fix the entry.
 
 ## Hand-over mode (called from `session-handover`)
 
