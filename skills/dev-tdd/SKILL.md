@@ -36,6 +36,8 @@ Running as a subagent with no user to ask: the seams agreed at spec time (the sp
 ## Rules of the loop
 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
+- **Name the break.** Before writing a test, say in one line which mistake in the code would make it fail. No such mistake → don't write the test.
+- **Bug fix: prove the test.** The new test must be seen failing without the fix and passing with it. If you may not run tests yourself, name the test and the lines of the fix in your report so the caller can check.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Refactoring is not part of the loop.** It belongs to the review stage (`dev-review`), not the red → green implementation cycle.
 

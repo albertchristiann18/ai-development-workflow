@@ -56,14 +56,24 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Middle Man** — a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest** — a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
+**UI changes.** When the diff changes what users see on screen, the Standards axis also checks it against `~/.claude/skills/interface-design/SKILL.md` (its "Use What Exists" and "Avoid" sections) and `<information>/design_systems/<repo>.md` if it exists. Repo standards override both.
+
+- **Hard:** broken accessibility (no keyboard access, focus, label or role), a missing state the screen needs (loading, empty, error, disabled, focus), or a breach of the repo's design system.
+- **Judgement call:** everything else, including taste.
+
+Reviewers read code; they don't see the screen. If the repo has browser or screenshot tests, have `explorer` run them and add the result to the context bundle. If not, say in the report that the look was not checked.
+
 ### 4. Spawn the three sub-agents in parallel
 
 Send a single message with three `Agent` tool calls. Use the `reviewer` subagent (Sonnet, medium effort, read-only) for all three. First send one `explorer` (Haiku) call to gather the context bundle the axes need: callers and definitions of changed symbols, related tests, and the spec text. Paste the bundle into each prompt. Reviewers don't search. If a reviewer returns a `Needs context` list or needs a test or build run, send it to `explorer` and re-run only that axis with the result. Never spawn `general-purpose`. In Codex, per its instructions, one reviewer covers all three axes for a small or medium diff.
+
+End every sub-agent brief with: "Finish with a **Could not judge** list: anything in your scope you could not settle from the diff and context, one line each with the reason, or 'none'. It doesn't count towards the word limit."
 
 **Standards sub-agent prompt** — include:
 
 - The full diff command and commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full — the sub-agent has no other access to it.
+- UI changes only: the UI rules from step 3, with the absolute paths of both files to read.
 - The brief: "Report — per file/hunk where relevant — (a) every place the diff violates a documented standard: cite the standard (file + the rule); (b) any baseline smell you spot: name it and quote the hunk; and (c) overcomplication — code a senior engineer would call overcomplicated, or far longer than it needs to be — and imports, variables or functions the diff itself left unused: quote the hunk. Distinguish hard violations from judgement calls — documented-standard breaches can be hard; baseline smells are judgement calls except Speculative Generality, which is hard; a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
 **Spec sub-agent prompt** — include:
@@ -82,9 +92,9 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
 
 ### 5. Aggregate
 
-Present the three reports under `## Standards`, `## Spec` and `## Security` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings — the axes are deliberately separate (see _Why separate axes_).
+Present the three reports under `## Standards`, `## Spec` and `## Security` headings, verbatim or lightly cleaned. Keep each **Could not judge** list. Do **not** merge or rerank findings — the axes are deliberately separate (see _Why separate axes_).
 
-**Hard** findings, for callers that gate on them: a documented-standard breach or Speculative Generality (Standards); a missing or incorrect requirement, or scope creep (Spec); a confirmed critical, high or medium finding, or any **Block** row of the security baseline (Security). Everything else — other baseline smells, security-baseline **Flag** rows, low/informational security findings, unconfirmed leads — is a judgement call.
+**Hard** findings, for callers that gate on them: a documented-standard breach, Speculative Generality or a hard UI finding from step 3 (Standards); a missing or incorrect requirement, or scope creep (Spec); a confirmed critical, high or medium finding, or any **Block** row of the security baseline (Security). Everything else — other baseline smells, security-baseline **Flag** rows, low/informational security findings, unconfirmed leads — is a judgement call.
 
 The aggregated report follows `<ai-skills>/references/review-redaction.md` too: re-check sub-agent output for secret or PII values before presenting it.
 

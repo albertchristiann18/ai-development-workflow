@@ -188,6 +188,13 @@ Read ~/.claude/skills/to-spec/SKILL.md with these overrides:
 
 Describe what gets built. Keep rationale in decision tickets and link it.
 
+If the work changes what users see on screen, add a `## Design direction`
+section: layout, hierarchy, components to reuse, and the states each screen
+needs (loading, empty, error, disabled, focus). Take it from
+`<information>/design_systems/<repo>.md` when that file covers it; otherwise
+propose one using `~/.claude/skills/interface-design/SKILL.md`. Approving the
+spec approves the direction.
+
 For a material revision, increment Revision, preserve relevant history,
 and leave approval pending. Finish an incomplete draft before asking
 the user to approve it.
