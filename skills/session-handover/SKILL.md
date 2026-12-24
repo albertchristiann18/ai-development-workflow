@@ -12,7 +12,7 @@ A session is one conversation's context window; `/clear` discards it and gives t
 - **A ticket or `/dev` stage finishes and more work remains** → apply the session budget in `<ai-skills>/rules/user-preferences.md`: context under ~100k → save its checkpoint and continue with the next one in this session, no hand-over; ~100k or more → offer the hand-over.
 - **Work looks finished** → end the reply by asking once: "Is everything done? I can write the notes and give the hand-over."
 - **Context past ~150k** (the `context-size-warn.py` hook says so), even mid-task, in a main session → end the reply by asking once: "Context is past 150k. May I save the notes and give the hand-over so you can `/clear`?" Every turn re-sends the whole context, so long sessions burn the weekly limit (2026-12-09 check: Opus turns averaged ~142k). Prefer this over `/compact`: the vault and graphify output rebuild context; a compact summary can drop unsaved findings.
-- Finalized changes in `ai-skills` or `<information>` → ask the publish question from `~/.claude/rules/shell-and-git.md` instead of the generic question above.
+- Finalized changes in `ai-development-workflow` or `<information>` → ask the publish question from `~/.claude/rules/shell-and-git.md` instead of the generic question above.
 
 Yes → do the steps below. When the publish question replaces the hand-over offer, a yes triggers the hand-over after publication is verified. The same closing reply must include all three parts, including the exact resume command if work remains. No → keep working.
 

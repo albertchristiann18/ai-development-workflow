@@ -9,6 +9,6 @@
 
 ## Finalized changes to skills and information
 
-For finalized changes in `ai-skills` or an `<information>` repo, name the repo and exact batch and ask once, at completion: **“Is this done, and may I commit and push these changes?”** Approval covers only that batch.
+For finalized changes in `ai-development-workflow` or an `<information>` repo, name the repo and exact batch and ask once, at completion: **“Is this done, and may I commit and push these changes?”** Approval covers only that batch.
 
 A repo's own `.claude/rules/shell-and-git.md` adds to this rule.

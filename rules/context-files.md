@@ -9,7 +9,7 @@ paths:
 
 # Context-file size budgets
 
-When creating or editing a Claude context file (any `CLAUDE.md`, or anything under a `.claude/` folder, incl. `~/.claude/` and the ai-skills repo):
+When creating or editing a Claude context file (any `CLAUDE.md`, or anything under a `.claude/` folder, incl. `~/.claude/` and the ai-development-workflow repo):
 
 - `CLAUDE.md` — **under 200 lines.** Longer files cost context every session and reduce adherence. If it grows: facts → path-scoped `rules/`, procedures → `skills/`.
 - `AGENTS.md` (Codex) — every `AGENTS.md` loaded in one session, global and project, shares **32 KiB** (`project_doc_max_bytes`); past it Codex cuts the rest off. Check `wc -c` after each change to the generated `~/.codex/AGENTS.md`.

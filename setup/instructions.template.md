@@ -60,7 +60,7 @@ Use these assignments across all dev stages. If a required model is unavailable,
 
 ## Shell and git
 
-Use the shell tool's working directory or an explicit command flag such as `git -C /path/to/repo`. Avoid `cd` and standalone shell variable assignments. Follow @@SHELL_RULE@@, including its completion and publishing approval rule for finalized changes in `ai-skills` or `<information>`.
+Use the shell tool's working directory or an explicit command flag such as `git -C /path/to/repo`. Avoid `cd` and standalone shell variable assignments. Follow @@SHELL_RULE@@, including its completion and publishing approval rule for finalized changes in `ai-development-workflow` or `<information>`.
 Block `git reset --hard`, `git clean`, `git rebase`, `git branch -D`, `git rm` and `git filter-branch` unless the user explicitly changes the rule. @@GIT_ENFORCEMENT@@
 
 Guard hooks:

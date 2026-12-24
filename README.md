@@ -1,4 +1,4 @@
-# ai-skills
+# ai-development-workflow
 
 Personal Claude Code and Codex setup, shared by every repo on the laptop: model routing per kind
 of work, shell/git guardrails, and the `/dev` workflow. `~/.claude/{rules,skills}` hold symlinks

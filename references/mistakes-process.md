@@ -30,7 +30,7 @@ Resolve `<information>` for the affected checkout using the shared knowledge map
 - Company-specific incident history:
   <information>/Mistakes History.md
 
-ai-skills is public. Do not put company internals, hosts, services,
+ai-development-workflow is public. Do not put company internals, hosts, services,
 repositories, tables, tickets, people, secrets or PII there. Local vault
 folder paths are allowed. If the correct destination is unclear, ask.
 
@@ -74,7 +74,7 @@ Do not mark a repair verified without verification.
 Keep `rules/mistakes.md` under roughly 500 words. Move incident detail to
 history, not into another automatically loaded rule.
 
-Commit generic updates with the related ai-skills work. Push only when
+Commit generic updates with the related ai-development-workflow work. Push only when
 the user has authorized those changes; approval for a different earlier
 change is insufficient. Private vault backup follows /note's existing
 authorization.
