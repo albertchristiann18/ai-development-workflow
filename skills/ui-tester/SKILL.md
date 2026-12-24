@@ -1,6 +1,6 @@
 ---
 name: ui-tester
-description: Plan, run and report recorded browser tests of the current project's app with its dedicated test account and saved test cases. Use for "/ui-tester", browser QA, release checks, business flow checks, or retesting a fixed bug. For a one-off story without saved cases, use ui-stories. Not for unit tests.
+description: Plan, run and report recorded browser tests of the current project's app with its dedicated test account and saved test cases, then find the cause of each bug, fix it after one yes and retest. Use for "/ui-tester", browser QA, release checks, business flow checks, or retesting a fixed bug. For a one-off story without saved cases, use ui-stories. Not for unit tests.
 ---
 
 # UI tester
@@ -11,9 +11,10 @@ This file is public. Business data, test cases, logins and results belong in the
 
 ## Who does what
 
-- **Main session**: step 1, every question to the user, every exception, the check of the results and the final reply. It does not drive the browser.
-- **`explorer`**: reads `test-cases.md` and the app's code for the plan. It returns saved cases word for word.
-- **`ui-runner`**: steps 2 to 4. Only one at a time, because all cases share one database. It cannot ask the user; it returns **Blocked** with the reason.
+- **Main session**: step 1, every question to the user, every exception, the check of the results, the decision on each bug's cause, the review of each fix and the final reply. It does not drive the browser.
+- **`explorer`**: reads `test-cases.md` and the app's code for the plan, and traces bugs in the code. It returns saved cases word for word. It also runs the app's own tests.
+- **`implementer`**: fixes approved bugs from the run file.
+- **`ui-runner`**: steps 2 to 4, also for a retest. Only one at a time, because all cases share one database. It cannot ask the user; it returns **Blocked** with the reason.
 - **`writer`**: the run file, `test-cases.md` and the bug line. Tell it to copy steps and expected results word for word, with no rewording.
 
 ## Files
@@ -22,18 +23,23 @@ Resolve the vault with `~/.local/bin/resolve-information <workspace-root>`; if t
 
 - `test-cases.md`: addresses, settings file and setting names, test account and company, and the reusable test cases. Missing → ask the user for these and create it.
 - `runs/<YYYY-MM-DD-HHMM>-<topic>.md`: one file per run.
+- `videos/<YYYY-MM-DD-HHMM>-<ID>-<short-name>-<MARK>.webm`: one video per case, with the run's date and time. This replaces the `~/Movies` folder in `ui-stories`. The folder is git-ignored in the vault; not ignored → add it to the vault's `.gitignore` first. The runner saves the video without a mark; the main session adds it by renaming the file once it accepts the result:
+  - `PASS`: everything matched the test case.
+  - `BUG`: the app did something unexpected, also when that blocked the case.
+  - `BLOCKED`: the case could not run, for a reason that is not an app bug.
+  - `INVALID`: the test case or the recording was wrong, so the video proves nothing.
 
 ## 1. Plan (always first)
 
 1. Ask what to test: a feature, a business flow, a recent change, or everything. Skip the question if the user already said.
 2. Have `explorer` read `test-cases.md` and the code of that part of the app.
 3. Propose the cases. For each: ID, start, steps, what can go wrong, exact expected result, records it writes.
-4. **Stop and wait for a clear yes to this list.** Do this on every run, even when the request looks clear. Open no browser before it. Changes to the list → show it again.
+4. **Stop and wait for a clear yes to this list.** Do this on every run, even when the request looks clear; only a retest under step 6 is already covered. Open no browser before it. Changes to the list → show it again.
 5. Plan only requested → stop here.
 
 After the yes, `writer` creates the run file with `Approved: yes`, saves the approved wording to `test-cases.md` too and removes `(draft)` from those cases. From then on its steps and expected results are locked: the run fills in only results. A wrong expectation is reported, not edited; correct it in `test-cases.md` for the next run.
 
-Then brief `ui-runner` with the full paths of the run file, `test-cases.md` and the app repo, and the case IDs.
+Then brief `ui-runner` with the full paths of the run file, `test-cases.md`, the videos folder and the app repo, and the case IDs.
 
 **Blocked comes back** → ask the user what the runner could not decide, do what they agree to, then send the runner only the cases still open. List every record already created, so it searches for them before saving again. A step or expected result that must change needs a new yes.
 
@@ -73,11 +79,11 @@ Follow `ui-stories` steps 3 and 4, and also:
 - Measure speed once when a page has settled, and again just before leaving it. The first result's `ms` is the approximate load time; list the page as slow above 2000. From the second, use only `slow` (single requests over 2 seconds, such as a slow save). Each run of the command clears the list:
   `playwright-cli -s=<case> --raw eval "() => { const e = performance.getEntriesByType('resource'); const ms = e.length ? Math.round(Math.max(...e.map(x => x.responseEnd)) - Math.min(...e.map(x => x.startTime))) : 0; const slow = e.filter(x => x.duration > 2000).map(x => [x.name, Math.round(x.duration)]); performance.clearResourceTimings(); return JSON.stringify({ms, slow}); }"`
 - UI/UX on each screen: clear labels and messages, loading and empty states, layout, browser errors. After `video-stop`, `resize 390 844` and check the layout at phone width.
-- Don't fix the app during a run.
+- Don't fix the app during a run; fixes come in step 6.
 
 ## 5. Record and report
 
-The main session compares each actual result with the expected one before accepting a verdict; missing proof is not a pass. Then `writer` completes the run file:
+The main session compares each actual result with the expected one before accepting a verdict; missing proof is not a pass. Bugs found → trace their causes (step 6.1) first. Then `writer` completes the run file:
 
 ```markdown
 # <date> <topic>
@@ -88,16 +94,35 @@ Steps:
 Expected:
 Actual:
 Records created:
-Video: <full path>
+Video: ![[<video file name with its mark>]]
 
 ## Bugs
+### <case ID> <short name>: OPEN | FIXED
+Steps to repeat, expected, actual:
+Cause: <why it happens, with file:line> | not proven: <what is missing>
+Planned fix: <what changes, in which files>
+Prevention: <the test that would have caught it, or why none is practical>
+Retest: <date and time, result, video>
+
 ## UI/UX issues
 ## Slow pages
 ```
 
-- Bug: steps to repeat, expected, actual, case ID. Add one line linking the run file under **Open bugs** in the project's main vault note; update a matching entry instead of adding a second. After a retest, update that same line.
+- Bug: fill every line of its entry; the implementer works from it. Add one line linking the run file under **Open bugs** in the project's main vault note; update a matching entry instead of adding a second. After a retest, update that same line.
 - Save new or corrected cases to `test-cases.md`.
 - No passwords, tokens or real people's details in notes or evidence.
 - Leave test records in place unless the approved list includes removing them.
 
-Reply with the counts, each case that did not pass and why, the run file path, and the command that opens the video folder. Say plainly what was not checked.
+Reply with the counts, each case that did not pass and why, the run file path, and the command that opens the video folder. Say plainly what was not checked. Bugs found → end with the question in step 6.2.
+
+## 6. Find the cause, fix and retest
+
+Covers every bug of the run, also one that blocked a case. `INVALID` cases, UI/UX issues and slow pages are not included; say so.
+
+1. **Cause**: send `explorer` all bugs in one brief. For each: the code path from the screen to the fault, `file:line` evidence, and other places with the same fault. The main session decides the cause from that evidence. Evidence does not explain what the runner saw → write `not proven` and what is missing, and plan no fix.
+2. **One yes per run**: list every bug with its cause, planned fix and prevention in everyday words, plus any app restart the retest needs. Ask once for all of them. **Change no app code before a clear yes.** Yes to only some → fix those; the rest stay `OPEN`.
+3. **Fix**: brief `implementer` with the run file path and the approved bugs. Fix the cause wherever the same fault appears, not only the screen that showed it. Add an automated test that fails before the fix and passes after it. `explorer` runs the app's tests; the main session reviews the diff. Commits follow the app repo's rules.
+4. **Retest**: make sure the running app has the fixed code. Send `ui-runner` each fixed bug's case, plus the cases a bug had blocked. The steps and expected results stay locked, so no new yes is needed. Tell it that this is a retest: create new records with a new `UITEST-` ending, never reuse those of the failed run, and name the videos with the retest's own date and time. Keep the first verdict and its `BUG` video.
+5. **Close**: retest passed → `FIXED`, and update the **Open bugs** line. Failed → stays `OPEN`; go back to 6.1 with the new evidence. A different fix needs a new yes.
+
+Then reply with each bug's cause, fix, prevention and retest result.
