@@ -6,11 +6,11 @@ into this repo, and hooks run straight from the repo; other repos get nothing ad
 
 | Work | Claude Code | Codex | Where |
 |---|---|---|---|
-| Main session: planning, small config edits | Opus 5.5 | `gpt-6.2-sol`, medium (also edits code) | main session |
+| Main session: planning, small config edits | Opus | `gpt-6.2-sol`, medium (also edits code) | main session |
 | Exploration | Haiku | `gpt-6-luna`, low | `agents/prompts/explorer.md` |
-| Source-code changes | Sonnet 5.5, medium | `gpt-6.2-sol`, medium | `agents/prompts/implementer.md` |
-| Code review | Sonnet 5.5, medium | `gpt-6.2-sol`, medium | `agents/prompts/reviewer.md` |
-| Specs, tickets, long notes | Sonnet 5.5, medium | `gpt-6.2-sol`, medium | `agents/prompts/writer.md` |
+| Source-code changes | Sonnet, medium | `gpt-6.2-sol`, medium | `agents/prompts/implementer.md` |
+| Code review | Sonnet, medium | `gpt-6.2-sol`, medium | `agents/prompts/reviewer.md` |
+| Specs, tickets, long notes | Sonnet, medium | `gpt-6.2-sol`, medium | `agents/prompts/writer.md` |
 | Lookups (web, docs, services) | Haiku | none | `agents/prompts/lookup.md` |
 
 **Agents** (`agents/`): `agents/prompts/<name>.md` holds each agent's prompt text, shared by both tools. `agents/claude/<name>.md` is only the YAML frontmatter (Claude Code settings); `agents/codex/<name>.toml` is only Codex settings. The installer generates `~/.claude/agents/<name>.md` (frontmatter + prompt) and `~/.codex/agents/<name>.toml` (settings + prompt as `developer_instructions`) as regular, self-contained files. Edit prompts only in `agents/prompts/`, then re-run `setup/install.sh`.

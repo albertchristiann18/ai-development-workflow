@@ -6,8 +6,8 @@ Status: built (2026-11-28). Not yet run on a real feature.
 
 ## Model routing (built)
 
-- Opus 5.5 plans in the main session (small config edits too); docs, specs and notes go to `writer` (Sonnet 5.5); Haiku `explorer` explores; Sonnet 5.5 `implementer` makes every source-code change, even one-line fixes.
-- Docs, specs and notes go to `writer` on Sonnet 5.5 (see `rules/model-routing.md`); small config edits stay in the main thread.
+- Opus plans in the main session (small config edits too); docs, specs and notes go to `writer` (Sonnet); Haiku `explorer` explores; Sonnet `implementer` makes every source-code change, even one-line fixes.
+- Docs, specs and notes go to `writer` on Sonnet (see `rules/model-routing.md`); small config edits stay in the main thread.
 - Code routing is instruction-only: no hook enforces it. `hooks/require-agent-model-tag.py` enforces the agent types and the description tag.
 
 ## Laptop-wide setup (built)
