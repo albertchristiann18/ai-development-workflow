@@ -61,4 +61,5 @@ def main():
         pass  # never block the prompt
 
 
-main()
+if __name__ == "__main__":
+    main()

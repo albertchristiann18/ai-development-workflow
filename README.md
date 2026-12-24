@@ -40,6 +40,7 @@ Run from the repo as `python3 <ai-skills>/hooks/<name>`; the installer renders `
 - `note` — curated topic notes in the vault (by repo location); sole copy of the note rules. `/dev` records through it.
 - `interface-design`, `shadcn` — UI work.
 - `ui-stories` — recorded browser tests, one video per story; `ui-tester` builds on it with a planning step, a test account, saved test cases, and a cause, fix and retest step for bugs.
+- `workflow-monitor` — supervises another session in `herdr`: hand-over near 150k tokens, clear, next command, until planned work is done.
 
 `/dev` also uses Matt Pocock's global skills (`wayfinder`, `to-spec`, `research`, `grilling`, `domain-modeling`); `setup/install.sh` installs them (see Install).
 
