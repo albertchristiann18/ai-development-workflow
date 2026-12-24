@@ -571,6 +571,7 @@ install_codex() {
   local f
   link "$REPO/skills/session-handover" "$HOME/.codex/skills/session-handover"
   link "$REPO/skills/intent-check" "$HOME/.codex/skills/intent-check"
+  link "$REPO/skills/ui-stories" "$HOME/.codex/skills/ui-stories"
   link "$REPO/statusline/codex-statusline.py" "$HOME/.codex/statusline.py"
   link "$REPO/setup/codex/run-pytest.rules" "$HOME/.codex/rules/run-pytest.rules"
   # Codex loads only AGENTS.md, so the always-needed files are pasted in.

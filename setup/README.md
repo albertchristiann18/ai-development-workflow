@@ -23,7 +23,7 @@ git clone <this-repo-url> <ai-skills>
 ## What gets installed
 
 - Rules, agents, hooks and the `resolve-information` script, linked or generated from this repo.
-- Skills: Claude gets every `skills/*/`; Codex gets only `session-handover` and `intent-check` from this repo, plus the third-party skills below.
+- Skills: Claude gets every `skills/*/`; Codex gets only `session-handover`, `intent-check` and `ui-stories` from this repo, plus the third-party skills below.
 - Generated `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, the status lines, and merged `settings.json`, `config.toml` and `hooks.json`.
 - Third-party skills, each skipped when already present:
   - the ponytail plugin (Claude only; Codex needs a manual `/plugins` install),
