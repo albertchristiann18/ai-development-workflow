@@ -53,6 +53,7 @@ Every subagent round-trip re-reads the whole context, so keep them few.
 - `implementer`: @@IMPLEMENTER_MODEL@@
 - `reviewer`: @@REVIEWER_MODEL@@
 - `writer`: @@WRITER_MODEL@@
+- `ui-runner` (approved browser test cases, `ui-tester` skill): @@UI_RUNNER_MODEL@@
 - `lookup`: @@LOOKUP_MODEL@@
 
 Use these assignments across all dev stages. If a required model is unavailable, report which stage is blocked.

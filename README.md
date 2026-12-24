@@ -11,6 +11,7 @@ into this repo, and hooks run straight from the repo; other repos get nothing ad
 | Source-code changes | Sonnet, medium | `gpt-6.2-sol`, medium | `agents/prompts/implementer.md` |
 | Code review | Sonnet, medium | `gpt-6.2-sol`, medium | `agents/prompts/reviewer.md` |
 | Specs, tickets, long notes | Sonnet, medium | `gpt-6.2-sol`, medium | `agents/prompts/writer.md` |
+| Approved browser test cases (`ui-tester`) | Sonnet, medium | `gpt-6.1-terra`, medium | `agents/prompts/ui-runner.md` |
 | Lookups (web, docs, services) | Haiku | none | `agents/prompts/lookup.md` |
 
 **Agents** (`agents/`): `agents/prompts/<name>.md` holds each agent's prompt text, shared by both tools. `agents/claude/<name>.md` is only the YAML frontmatter (Claude Code settings); `agents/codex/<name>.toml` is only Codex settings. The installer generates `~/.claude/agents/<name>.md` (frontmatter + prompt) and `~/.codex/agents/<name>.toml` (settings + prompt as `developer_instructions`) as regular, self-contained files. Edit prompts only in `agents/prompts/`, then re-run `setup/install.sh`.

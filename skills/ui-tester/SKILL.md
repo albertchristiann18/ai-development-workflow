@@ -9,6 +9,13 @@ Adds planning, login, safety and record-keeping on top of the `ui-stories` skill
 
 This file is public. Business data, test cases, logins and results belong in the notes vault, never here.
 
+## Who does what
+
+- **Main session**: step 1, every question to the user, every exception, the check of the results and the final reply. It does not drive the browser.
+- **`explorer`**: reads `test-cases.md` and the app's code for the plan. It returns saved cases word for word.
+- **`ui-runner`**: steps 2 to 4. Only one at a time, because all cases share one database. It cannot ask the user; it returns **Blocked** with the reason.
+- **`writer`**: the run file, `test-cases.md` and the bug line. Tell it to copy steps and expected results word for word, with no rewording.
+
 ## Files
 
 Resolve the vault with `~/.local/bin/resolve-information <workspace-root>`; if that fails, stop and ask. In `<vault>/development_planning/ui-testing-skill/`:
@@ -19,19 +26,23 @@ Resolve the vault with `~/.local/bin/resolve-information <workspace-root>`; if t
 ## 1. Plan (always first)
 
 1. Ask what to test: a feature, a business flow, a recent change, or everything. Skip the question if the user already said.
-2. Read `test-cases.md` and the code of that part of the app.
+2. Have `explorer` read `test-cases.md` and the code of that part of the app.
 3. Propose the cases. For each: ID, start, steps, what can go wrong, exact expected result, records it writes.
 4. **Stop and wait for a clear yes to this list.** Do this on every run, even when the request looks clear. Open no browser before it. Changes to the list → show it again.
 5. Plan only requested → stop here.
 
-After the yes, write the run file with `Approved: yes`. Save the approved wording to `test-cases.md` too and remove `(draft)` from those cases. From then on its steps and expected results are locked: the run fills in only results. A wrong expectation is reported, not edited; correct it in `test-cases.md` for the next run.
+After the yes, `writer` creates the run file with `Approved: yes`, saves the approved wording to `test-cases.md` too and removes `(draft)` from those cases. From then on its steps and expected results are locked: the run fills in only results. A wrong expectation is reported, not edited; correct it in `test-cases.md` for the next run.
+
+Then brief `ui-runner` with the full paths of the run file, `test-cases.md` and the app repo, and the case IDs.
+
+**Blocked comes back** → ask the user what the runner could not decide, do what they agree to, then send the runner only the cases still open. List every record already created, so it searches for them before saving again. A step or expected result that must change needs a new yes.
 
 ## 2. Check the target
 
 Any check that fails → mark the cases **Blocked**, say what is missing, and stop.
 
 - The page address and the API address it calls (`requests`) are both on localhost and match `test-cases.md`.
-- The app is running. Not running → ask before starting it, using the repo's own command.
+- The app is running. Not running → Blocked; the main session asks before starting it with the repo's own command.
 - After login, the app shows the dedicated test account.
 - This is the user's real local database. Every write selects the test company, and every record name starts with `UITEST-`. Never edit, pay, cancel or delete a record outside the test company. Never open or change a marketplace connection.
 
@@ -66,7 +77,7 @@ Follow `ui-stories` steps 3 and 4, and also:
 
 ## 5. Record and report
 
-Complete the run file:
+The main session compares each actual result with the expected one before accepting a verdict; missing proof is not a pass. Then `writer` completes the run file:
 
 ```markdown
 # <date> <topic>

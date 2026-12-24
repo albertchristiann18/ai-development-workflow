@@ -6,6 +6,7 @@ Each kind of work runs on a fixed model. The main session (Opus) plans, decides 
 | Lookups in connected services (Jira, Confluence, Slack, Metabase, Datadog, BigQuery, Figma, web, library docs); MCP writes the user approved (stated in the brief). MCP servers load only here (exception: `writer` writes Google Docs). Fetch a library's docs here before briefing `implementer` on code using it | `lookup` (Haiku) |
 | Any source-code create/edit/delete, incl. one-line fixes and tests | `implementer` (Sonnet) |
 | Code review (judging a diff), read-only; `explorer` gathers its context and runs its tests | `reviewer` (Sonnet, medium) |
+| Running approved browser test cases for the `ui-tester` skill; one at a time | `ui-runner` (Sonnet, medium) |
 | Specs, tickets, long or new vault notes; approved Google Docs writes (stated in the brief) | `writer` (Sonnet) |
 
 No subagent runs on Opus. Never spawn `general-purpose`, `claude` or built-in `Explore`. Past incidents: `references/mistakes-history.md`.
