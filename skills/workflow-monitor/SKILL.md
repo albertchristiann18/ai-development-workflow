@@ -75,7 +75,7 @@ Anything missing → ask the worker once for the missing part. Still missing →
 
 Text sent through `herdr` looks as if the user typed it. So:
 - Start every message with "From the workflow-monitor supervisor:", except a command such as `/clear`.
-- Starting the monitor is the user's approval to commit, push ticket branches and open their PRs, where the repo's rules allow it (user, 2026-12-25). Don't ask the user about these: tell the worker to go ahead, stacking on the previous PR's branch when a ticket needs it and the worker's workflow allows.
+- Starting the monitor is the user's approval to commit, push ticket branches and open their PRs, where the repo's rules allow it (user, 2026-12-25). Don't ask the user about these: tell the worker to go ahead, stacking on the previous PR's branch when a ticket needs it and the worker's workflow allows. The same covers opening a PR in a personal repo when the active `gh` account can't: approve switching to the already signed-in account that owns the repo, then back to the earlier one (user, 2026-12-25).
 - Never approve a permission dialog, merge, push to the default branch, deletion, spending or anything else sent outside the machine. Tell the user, and log it.
 - Never ask the worker to do something that was blocked in your own session.
 - Planning work only: answer with the worker's own recommendation and log the question and the choice. No recommendation, or the plan has become a brand-new feature → ask the user.
