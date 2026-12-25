@@ -27,7 +27,7 @@ The project's regression folder is the `<vault>/regression/<project>/` whose `se
 - `<area>/<feature>.md`: the reusable test cases of one feature, one `##` heading per case ID. Flows that cross features go in `business-flows/`. Each case lives in one file only.
 - `coverage.md`: status only, no steps. Per feature: its case IDs, UI flow, Data correct, last tested, link to the result. Per case: latest verdict, date, run file.
 
-Runs are saved in `<vault>/development_planning/ui-testing-skill/`:
+Runs that are not one `/dev` feature's regression are saved in the same regression folder:
 
 - `runs/<YYYY-MM-DD-HHMM>-<topic>.md`: one file per run.
 - `videos/<YYYY-MM-DD-HHMM>-<ID>-<short-name>-<MARK>.webm`: one video per case, with the run's date and time. This replaces the `~/Movies` folder in `ui-stories`. The folder is git-ignored in the vault; not ignored → add it to the vault's `.gitignore` first. The runner saves the video without a mark; the main session adds it by renaming the file once it accepts the result:
