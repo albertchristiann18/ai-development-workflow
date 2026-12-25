@@ -4,4 +4,5 @@ description: Runs already approved browser test cases on Sonnet for the ui-teste
 model: sonnet
 effort: medium
 tools: Read, Grep, Glob, Bash
+omitClaudeMd: true
 ---

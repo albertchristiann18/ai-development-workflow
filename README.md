@@ -90,7 +90,7 @@ Not installed by the script (do these by hand):
 
 New dependency (flagged): `tomli-w`, to write TOML. The installer pulls it on the fly (`uv run --no-project --with tomli-w`); nothing is installed globally. Tests: `uv run --no-project --with tomli-w --with pytest pytest setup/test_merge_config.py`.
 
-Optional: the ponytail plugin as the `implementer` persona, `"env": { "PONYTAIL_SUBAGENT_MATCHER": "^implementer$" }`. Restart Claude Code and Codex after installing.
+The Claude settings template sets `PONYTAIL_SUBAGENT_MATCHER` to `^implementer$`, so among subagents only `implementer` gets the ponytail plugin's rules. Restart Claude Code and Codex after installing.
 
 ## Known gaps
 

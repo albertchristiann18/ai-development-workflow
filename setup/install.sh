@@ -219,10 +219,10 @@ generate() {
   cp -- "$out" "$dest"
 }
 
-# writer_skills_fetch: download the two third-party skills appended to the writer agent into
+# writer_skills_fetch: download the two third-party skills the writer agent reads on demand into
 # $CFG/vendor/writer-skills/ (never committed; doc-coauthoring has no licence file). Files are pinned to a
 # commit SHA and cached under a name containing it, so changing a pin below triggers a fresh download.
-# A failed download only warns; the writer is then built without that skill.
+# A failed download only warns; the writer is then built without a pointer to that skill.
 HUMANIZER_SHA=a7d8ee075f06e624024beac0d4485b179a5e16ab
 ANTHROPIC_SKILLS_SHA=c82f95bc9d46711013adb11f692bcd915f559ce0
 WRITER_SKILLS_DIR="$CFG/vendor/writer-skills"
@@ -250,35 +250,15 @@ writer_skills_fetch() {
   done
 }
 
-# writer_extra NAME: for the writer agent only, print the third-party skill section (frontmatter stripped,
-# CRs removed) to append after its prompt. Prints nothing for other agents or for a skill not downloaded.
+# writer_extra NAME: for the writer agent only, print a section pointing at the downloaded third-party guides,
+# which the agent reads on demand. Prints nothing for other agents or when neither file was downloaded.
 writer_extra() {
   [ "$1" = writer ] || return 0
-  local printed=0
-  if [ -s "$HUMANIZER_FILE" ]; then
-    printf '\n## Writing skills (third-party, appended at install)\n'
-    printed=1
-    printf '\n### humanizer\n\nSource: https://github.com/blader/humanizer (commit %s).\n' "$HUMANIZER_SHA"
-    if [ -s "$HUMANIZER_LICENSE_FILE" ]; then
-      printf '\nLicence text from the source:\n\n'
-      tr -d '\r' <"$HUMANIZER_LICENSE_FILE" | sed 's/^/    /'
-    else
-      printf '\nMIT licence, see source.\n'
-    fi
-    printf '\n'
-    writer_strip_frontmatter "$HUMANIZER_FILE"
-  fi
-  if [ -s "$DOC_COAUTHORING_FILE" ]; then
-    [ "$printed" = 1 ] || printf '\n## Writing skills (third-party, appended at install)\n'
-    printf '\n### doc-coauthoring\n\nSource: https://github.com/anthropics/skills/tree/%s/skills/doc-coauthoring\n\n' "$ANTHROPIC_SKILLS_SHA"
-    writer_strip_frontmatter "$DOC_COAUTHORING_FILE"
-  fi
-}
-
-# writer_strip_frontmatter FILE: print FILE without CRs and without leading ---...--- blocks (repeated too).
-writer_strip_frontmatter() {
-  tr -d '\r' <"$1" |
-    awk 's==0 && /^[[:space:]]*$/ {next} s==0 && /^---$/ {s=1; next} s==1 {if (/^---$/) s=0; next} {s=2; print}'
+  [ -s "$HUMANIZER_FILE" ] || [ -s "$DOC_COAUTHORING_FILE" ] || return 0
+  printf '\n## Writing guides (third-party, read on demand)\n\n'
+  printf "Before writing a spec, ticket, TDD or PRD, read these files in full. Don't read them for notes or small edits.\n\n"
+  [ ! -s "$HUMANIZER_FILE" ] || printf -- '- humanizer (prose style): `%s`\n' "$HUMANIZER_FILE"
+  [ ! -s "$DOC_COAUTHORING_FILE" ] || printf -- '- doc-coauthoring (structure and reader checks): `%s`\n' "$DOC_COAUTHORING_FILE"
 }
 
 # claude_agent MD: build ~/.claude/agents/<name>.md as a regular file = the frontmatter-only
@@ -486,7 +466,7 @@ codex_agent() {
     printf "developer_instructions = '''\n\n"
     cat "$md"
   } | subst >"$out"
-  # appended after subst: third-party text must not get <ai-skills> tokens replaced
+  # appended after subst: the guide paths must stay exactly as on disk
   [ -z "$extra" ] || printf '%s\n' "$extra" >>"$out"
   printf "'''\n" >>"$out"
   generate "$out" "$HOME/.codex/agents/$name.toml" "$(short "$src") + $(short "$md")"
