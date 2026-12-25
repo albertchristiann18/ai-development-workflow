@@ -25,8 +25,13 @@ In Claude Code the supervisor session runs on Sonnet: it only watches and passes
 
 1. Run `test "${HERDR_ENV:-}" = 1`. It fails → say that this skill needs both sessions to run inside `herdr` (the terminal manager), and stop.
 2. Run `python3 <skill>/watch.py status "<session name>"`. It prints the worker's pane ID, session ID, status, token count and last reply. Zero or several matches → show the list and ask which one. Use the pane ID from then on: the session ID changes at every clear, the pane ID does not. **You are locked to this one pane** (user, 2026-12-25): never watch, clear or send anything to another session. Another worker needs its own monitor. Write the pane ID in the log.
-3. Find the files that hold the work: the ticket list or test run file, from the worker's last reply or its notes. Decide the type of work from them (above). No such file → ask the user what "finished" means.
-4. Keep a log at `<information>/development_planning/<work>/supervision.md` (resolve `<information>` as the `note` skill does). Add one line per hand-over, clear, command sent, planning answer given and approval still waiting. A new supervisor resumes from it.
+3. Put yourself on the left and the worker on the right (user, 2026-12-25). `herdr pane current` prints your own `pane_id`, `tab_id` and `workspace_id`; `herdr pane get <pane>` prints the worker's.
+   - Same tab already → leave the layout alone.
+   - Same workspace → `herdr pane move <pane> --tab <your tab> --target-pane <your pane> --split right --ratio 0.5 --no-focus`. Then run `status` again to check that the pane ID is unchanged.
+   - Different workspace → don't move it: that would change its pane ID. Tell the user and go on.
+   - The move fails → tell the user and go on; the layout is only for viewing.
+4. Find the files that hold the work: the ticket list or test run file, from the worker's last reply or its notes. Decide the type of work from them (above). No such file → ask the user what "finished" means.
+5. Keep a log at `<information>/development_planning/<work>/supervision.md` (resolve `<information>` as the `note` skill does). Add one line per hand-over, clear, command sent, planning answer given and approval still waiting. A new supervisor resumes from it.
 
 ## Loop
 
