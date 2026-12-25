@@ -4,6 +4,6 @@ Applies to every review, audit, scan or security sweep, and any sub-agent runnin
 
 - Never reproduce a secret value (API key, token, password, private key, connection string with creds, cookie/session value) in any output: report, PR/Jira comment, note, commit message, chat.
 - Cite instead: `file:line`, the kind (`AWS access key`, `DB password`), and at most the last 4 chars as `****abcd`.
-- Same for customer PII (NIK, phone, email, name, account/loan numbers): cite location and kind only.
+- Same for customer PII (national ID number, phone, email, name, account/loan numbers): cite location and kind only.
 - A hunk containing a secret → replace the value with `<REDACTED>` before quoting.
 - Scanner output (gitleaks, trufflehog, audit tools) → summarize; never paste raw matches.
