@@ -9,6 +9,6 @@
 
 ## Finalized changes to skills and information
 
-For finalized changes in `ai-development-workflow` or an `<information>` repo, name the repo and exact batch and ask once, at completion: **“Is this done, and may I commit and push these changes?”** Approval covers only that batch.
+For finalized changes in `ai-development-workflow` or an `<information>` repo, name the repo and exact batch and ask once, at completion: **“Is this done, and may I commit and push these changes?”** Approval covers only that batch. Exception: in a run supervised by `workflow-monitor`, the work's own `<information>` note files are already approved; don't ask (limits in `skills/workflow-monitor/SKILL.md` "Questions").
 
 A repo's own `.claude/rules/shell-and-git.md` adds to this rule.

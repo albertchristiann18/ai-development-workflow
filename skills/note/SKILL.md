@@ -157,7 +157,7 @@ properly quoted paths; follow the existing shell rules.
 
 4. Inspect the changed files and report the batch to the caller. If nothing changed, return `unchanged`. Release the lock and owner metadata created by this invocation on every exit.
 
-5. For finalized changes, the main session asks the user once for completion and approval to commit and push the named batch. Hold no note lock while waiting. After approval, reacquire the lock and recheck the exact scope and Git state. Stage only the approved paths with `git -C "<information>" add -- <paths>` and commit only those paths with `git -C "<information>" commit --only -m "<message>" -- <paths>`.
+5. For finalized changes, the main session asks the user once for completion and approval to commit and push the named batch, unless `~/.claude/rules/shell-and-git.md` says it is already approved. Hold no note lock while waiting. After approval, reacquire the lock and recheck the exact scope and Git state. Stage only the approved paths with `git -C "<information>" add -- <paths>` and commit only those paths with `git -C "<information>" commit --only -m "<message>" -- <paths>`.
 
 6. Check the scoped commit and outgoing commits against the current upstream before pushing to the private remote. If unrelated commits would be included or the push cannot fast-forward, keep the local commit and report why it has not been pushed. Follow the shared Git permissions. On every exit, release only the lock and owner metadata this invocation created.
 

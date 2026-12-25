@@ -1,6 +1,6 @@
 ---
 name: ui-tester
-description: Plan, run and report recorded browser tests of the current project's app with its dedicated test account and saved test cases, then find the cause of each bug, fix it after one yes and retest. Use for "/ui-tester", browser QA, release checks, business flow checks, or retesting a fixed bug. For a one-off story without saved cases, use ui-stories. Not for unit tests.
+description: Plan, run and report recorded browser tests of the current project's app with its dedicated test account and saved test cases, then find the cause of each bug, fix them together at the end without asking and retest. Use for "/ui-tester", browser QA, release checks, business flow checks, or retesting a fixed bug. For a one-off story without saved cases, use ui-stories. Not for unit tests.
 ---
 
 # UI tester
@@ -13,7 +13,7 @@ This file is public. Business data, test cases, logins and results belong in the
 
 - **Main session**: step 1, every question to the user, every exception, the check of the results, the decision on each bug's cause, the review of each fix and the final reply. It does not drive the browser.
 - **`explorer`**: reads `test-cases.md` and the app's code for the plan, and traces bugs in the code. It returns saved cases word for word. It also runs the app's own tests.
-- **`implementer`**: fixes approved bugs from the run file.
+- **`implementer`**: fixes the bugs cleared in step 6.2, from the run file.
 - **`ui-runner`**: steps 2 to 4, also for a retest. Only one at a time, because all cases share one database. It cannot ask the user; it returns **Blocked** with the reason.
 - **`writer`**: the run file, `test-cases.md` and the bug line. Tell it to copy steps and expected results word for word, with no rewording.
 
@@ -113,16 +113,19 @@ Retest: <date and time, result, video>
 - No passwords, tokens or real people's details in notes or evidence.
 - Leave test records in place unless the approved list includes removing them.
 
-Reply with the counts, each case that did not pass and why, the run file path, and the command that opens the video folder. Say plainly what was not checked. Bugs found → end with the question in step 6.2.
+Reply with the counts, each case that did not pass and why, the run file path, and the command that opens the video folder. Say plainly what was not checked. Bugs found → go on with step 6 in the same turn; end with a question only for the bugs that step 6.2 says to ask about.
 
 ## 6. Find the cause, fix and retest
 
 Covers every bug of the run, also one that blocked a case. `INVALID` cases, UI/UX issues and slow pages are not included; say so.
 
 1. **Cause**: send `explorer` all bugs in one brief. For each: the code path from the screen to the fault, `file:line` evidence, and other places with the same fault. The main session decides the cause from that evidence. Evidence does not explain what the runner saw → write `not proven` and what is missing, and plan no fix.
-2. **One yes per run**: list every bug with its cause, planned fix and prevention in everyday words, plus any app restart the retest needs. Ask once for all of them. **Change no app code before a clear yes.** Yes to only some → fix those; the rest stay `OPEN`.
-3. **Fix**: brief `implementer` with the run file path and the approved bugs. Fix the cause wherever the same fault appears, not only the screen that showed it. Add an automated test that fails before the fix and passes after it. `explorer` runs the app's tests; the main session reviews the diff. Commits follow the app repo's rules.
+2. **Fixes are already approved** (user, 2026-12-25): gather every bug first, and once all cases have run, fix them together without asking. This covers the fix, its automated test, the commit, ticket branch and PR where the app repo's rules allow it, rebuilding or restarting the local app, and the new `UITEST-` records in the test company that the retest needs. The user does the merging. Ask once, for all such bugs together, and leave them `OPEN` until a clear yes, only when:
+   - the right behaviour is unclear, or the fix adds a feature or changes a business rule;
+   - the fix or a database migration changes or deletes existing data;
+   - the retest writes outside the test company.
+3. **Fix**: brief `implementer` with the run file path and the bugs to fix. Fix the cause wherever the same fault appears, not only the screen that showed it. Add an automated test that fails before the fix and passes after it. `explorer` runs the app's tests; the main session reviews the diff. Commits follow the app repo's rules.
 4. **Retest**: make sure the running app has the fixed code. Send `ui-runner` each fixed bug's case, plus the cases a bug had blocked. The steps and expected results stay locked, so no new yes is needed. Tell it that this is a retest: create new records with a new `UITEST-` ending, never reuse those of the failed run, and name the videos with the retest's own date and time. Keep the first verdict and its `BUG` video.
-5. **Close**: retest passed → `FIXED`, and update the **Open bugs** line. Failed → stays `OPEN`; go back to 6.1 with the new evidence. A different fix needs a new yes.
+5. **Close**: retest passed → `FIXED`, and update the **Open bugs** line. Failed → stays `OPEN`; go back to 6.1 with the new evidence. A different fix follows 6.2 again. The same bug fails its retest twice → stop and tell the user.
 
 Then reply with each bug's cause, fix, prevention and retest result.
