@@ -10,7 +10,7 @@ Stages:
 
 plan → spec → user approves spec → tickets → build → regression → done.
 
-Regression applies only to projects with a regression plan (§8.5).
+Regression applies only to projects with a regression folder (§8.5).
 
 Small work uses §4. No stage starts before its prerequisites are complete.
 Resume from files; never depend on transcript-only state.
@@ -344,11 +344,10 @@ budget, after this one's checkpoint is saved.
 
 Runs once per feature, after its last ticket is done, never per ticket.
 
-It applies when `<information>/development_planning/ui-testing-skill/regression-plan.md`
-exists and this checkout is inside the workspace on its `Covers:` line.
-Several projects can share one vault, so the file alone is not enough: no
-`Covers:` line → ask which project it covers. A feature whose topic note
-already records completion does not need it.
+It applies when a `<information>/regression/<project>/setup.md` has a
+`Covers:` line naming the workspace this checkout is in; several projects
+can share one vault. A feature whose topic note already records completion
+does not need it.
 
 State: one `Regression:` line in the header of S/tickets.md, or for small
 work the Open entry `/dev <Feature>: small — regression` with the same value:
@@ -362,17 +361,18 @@ work the Open entry `/dev <Feature>: small — regression` with the same value:
 2. Check that the running local app contains the feature's merged code.
    It does not → update and rebuild it with the repo's own commands, after
    asking if that would discard uncommitted work.
-3. Invoke `ui-tester` with the full set from the plan, in the plan's order,
+3. Invoke `ui-tester` with the full set, in the run order of `setup.md`,
    plus new cases for what this feature added. Its own rules apply,
    including the user's yes to the case list and one video per case. Tell
    it to use S/test-plan.md as the run file (approved cases and results)
    and S/videos/ for the videos. A second full run adds a new dated
    section to the same file. Small work creates S for these two only.
-4. After that yes, save the run file link in the state line and add the
-   new cases to the regression plan.
+4. After that yes, save the run file link in the state line. `ui-tester`
+   adds the new cases to the regression folder.
 5. Finished = every case has a recorded result and `ui-tester` step 6 is
    handled. Failed or blocked cases do not hold the feature back; their
-   bugs stay in the project's Open bugs. Set `done <run file>`, then §9.
+   bugs stay in the project's Open bugs. Check that `coverage.md` shows
+   this run, set `done <run file>`, then §9.
 
 Only the user can skip the run.
 
