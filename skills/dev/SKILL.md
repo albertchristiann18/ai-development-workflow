@@ -354,8 +354,8 @@ State: one `Regression:` line in the header of S/tickets.md, or for small
 work the Open entry `/dev <Feature>: small — regression` with the same value:
 
 - absent → pending;
-- `in progress <run file>` → pending; continue that run with only the
-  cases that have no result yet;
+- `in progress <run file>` → pending; continue its latest dated
+  section with only the cases that have no result yet;
 - `done <run file>` or `skipped by user <date>` → finished.
 
 1. Apply the session budget first; at or above it, hand over.
@@ -365,9 +365,9 @@ work the Open entry `/dev <Feature>: small — regression` with the same value:
 3. Invoke `ui-tester` with the full set from the plan, in the plan's order,
    plus new cases for what this feature added. Its own rules apply,
    including the user's yes to the case list and one video per case. Tell
-   it to save this run's proof in S/proof/: the test plan with its results
-   as `<YYYY-MM-DD-HHMM>-test-plan.md` (this is the run file) and the
-   videos in `videos/`. Small work creates S for this folder only.
+   it to use S/test-plan.md as the run file (approved cases and results)
+   and S/videos/ for the videos. A second full run adds a new dated
+   section to the same file. Small work creates S for these two only.
 4. After that yes, save the run file link in the state line and add the
    new cases to the regression plan.
 5. Finished = every case has a recorded result and `ui-tester` step 6 is
