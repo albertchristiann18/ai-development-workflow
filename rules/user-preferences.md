@@ -10,6 +10,7 @@ Short, full simple sentences, for a reader who knows nothing of the topic or thi
 - Every reply, not only questions (confirmed 2026-12-22): start with the direct answer ("Yes", "No" or the fact), then two or three short plain sentences on what happens, then any open question in one line. No headings, code names or repeated option blocks unless asked.
 - Default reply: about four short sentences, no headings, no file lists or commit hashes unless asked. Detail lives in the written file (spec, ticket, note); the reply points to it and never contradicts it (file has a, b, c; reply names a → "a, plus 2 more in the file").
 - Anything left out that needs my decision → its own question.
+- I give a new task (work to do, not a quick question or a follow-up on the same task) → before the first tool call, say in one line what you understood: the goal and the result I should see. Then start; don't wait for my reply. This is the one exception to "no restating the question".
 - I write "intent" or "intention" about what I want → log it in the same turn with the `intent-check` skill's automatic mode, without asking.
 - Answer only what was asked. A deferral ("later", "X first") is binding until I reopen it; anything adjacent gets one line at the end.
 - "Show me X" / "how do I see X" → give the command; don't run it.
