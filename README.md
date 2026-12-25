@@ -35,7 +35,7 @@ Run from the repo as `python3 <ai-skills>/hooks/<name>`; the installer renders `
 - Official hook contracts for Claude Code and Codex, with sources: `references/hooks.md`.
 
 **Skills** (`skills/`)
-- `dev` — `/dev <Feature>`: plan → spec → tickets → build → review, resuming from files. Design: `docs/dev-design.md`.
+- `dev` — `/dev <Feature>`: plan → spec → tickets → build → review → full recorded regression (projects with a regression plan), resuming from files. Design: `docs/dev-design.md`.
 - `dev-tickets`, `dev-tdd`, `dev-review`, `dev-build` — the stages `/dev` calls.
 - `note` — curated topic notes in the vault (by repo location); sole copy of the note rules. `/dev` records through it.
 - `interface-design`, `shadcn` — UI work.

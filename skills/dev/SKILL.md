@@ -8,7 +8,9 @@ disable-model-invocation: true
 
 Stages:
 
-plan → spec → user approves spec → tickets → build → done.
+plan → spec → user approves spec → tickets → build → regression → done.
+
+Regression applies only to projects with a regression plan (§8.5).
 
 Small work uses §4. No stage starts before its prerequisites are complete.
 Resume from files; never depend on transcript-only state.
@@ -71,7 +73,8 @@ First matching row wins:
 | Spec has `Status: draft` | Finish/review draft and request approval (§6) |
 | Spec approved; tickets absent, draft or for an older spec revision | Tickets (§7) |
 | Current ticket set ready; any ticket not done | Build (§8) |
-| Planning complete, current spec approved, current tickets ready and all done, no pending maintenance | Done (§9) |
+| Planning complete, current spec approved, current tickets ready and all done, no pending maintenance; regression pending (§8.5) | Regression (§8.5) |
+| Same, regression finished or not needed (§8.5) | Done (§9) |
 
 A decision ticket is open unless its status is `resolved` or `out-of-scope`.
 
@@ -123,9 +126,12 @@ If the checkpoint is `small — review`:
 
 - PR OPEN: report the waiting state; do not rebuild completed work.
   Resume implementation only for an actual requested change.
-- PR MERGED: record completion and remove the Open entry.
+- PR MERGED: run §8.5 when it applies, then record completion and
+  remove the Open entry.
 - PR CLOSED without merge: record the blocker and determine the next
   action; do not mark it done.
+
+If the checkpoint is `small — regression`, resume §8.5; do not rebuild.
 
 Otherwise:
 
@@ -143,8 +149,8 @@ Otherwise:
    opens a PR according to repo rules. It returns checkpoint/note changes
    to /dev for §11.
 
-4. Direct completion → move the outcome into Decisions/Findings, identify
-   `/dev <Feature>` as complete, link `<repo>@<sha>`, and remove Open.
+4. Direct completion → run §8.5 when it applies, then move the outcome
+   into Decisions/Findings, identify `/dev <Feature>` as complete, link `<repo>@<sha>`, and remove Open.
 
 5. Open PR → retain `small — review`, its PR and next step. Interrupted
    work → retain the actual checkpoint and blocker.
@@ -226,7 +232,9 @@ acceptance criteria.
 
 When reconciling existing tickets, preserve their IDs, statuses,
 branch/worktree checkpoints and PR links. Update affected work or add
-remediation tickets; do not recreate all tickets as open.
+remediation tickets; do not recreate all tickets as open. Adding or
+reopening a ticket removes the `Regression:` line (§8.5): the old result
+no longer covers the feature.
 
 Capture `tickets ready, N open`. Building starts in this session only
 under the session budget; otherwise hand over.
@@ -332,14 +340,51 @@ Then §12.
 Start another build ticket in this session only under the session
 budget, after this one's checkpoint is saved.
 
+### 8.5 Regression
+
+Runs once per feature, after its last ticket is done, never per ticket.
+
+It applies when `<information>/development_planning/ui-testing-skill/regression-plan.md`
+exists and this checkout is inside the workspace on its `Covers:` line.
+Several projects can share one vault, so the file alone is not enough: no
+`Covers:` line → ask which project it covers. A feature whose topic note
+already records completion does not need it.
+
+State: one `Regression:` line in the header of S/tickets.md, or for small
+work the Open entry `/dev <Feature>: small — regression` with the same value:
+
+- absent → pending;
+- `in progress <run file>` → pending; continue that run with only the
+  cases that have no result yet;
+- `done <run file>` or `skipped by user <date>` → finished.
+
+1. Apply the session budget first; at or above it, hand over.
+2. Check that the running local app contains the feature's merged code.
+   It does not → update and rebuild it with the repo's own commands, after
+   asking if that would discard uncommitted work.
+3. Invoke `ui-tester` with the full set from the plan, in the plan's order,
+   plus new cases for what this feature added. Its own rules apply,
+   including the user's yes to the case list and one video per case. Tell
+   it to save this run's proof in S/proof/: the test plan with its results
+   as `<YYYY-MM-DD-HHMM>-test-plan.md` (this is the run file) and the
+   videos in `videos/`. Small work creates S for this folder only.
+4. After that yes, save the run file link in the state line and add the
+   new cases to the regression plan.
+5. Finished = every case has a recorded result and `ui-tester` step 6 is
+   handled. Failed or blocked cases do not hold the feature back; their
+   bugs stay in the project's Open bugs. Set `done <run file>`, then §9.
+
+Only the user can skip the run.
+
 ## 9. Done
 
 Capture the completed outcome with commit/PR links and remove the
-feature's Open entry.
+feature's Open entry. Link the regression run file.
 
 If the note already accurately records completion, leave it unchanged.
 
-Report the feature, commits/PRs and note path.
+Report the feature, commits/PRs, note path, and the regression counts with
+any bug still open.
 
 ## 10. Tracker
 

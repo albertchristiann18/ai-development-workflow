@@ -29,6 +29,8 @@ Resolve the vault with `~/.local/bin/resolve-information <workspace-root>`; if t
   - `BLOCKED`: the case could not run, for a reason that is not an app bug.
   - `INVALID`: the test case or the recording was wrong, so the video proves nothing.
 
+Called by `/dev` for a feature's regression → the run file and videos go in that feature's `proof/` and `proof/videos/` folders, as `/dev` names them; the videos folder must be git-ignored there too. `test-cases.md` stays here, because later runs reuse it.
+
 ## 1. Plan (always first)
 
 1. Ask what to test: a feature, a business flow, a recent change, or everything. Skip the question if the user already said.
