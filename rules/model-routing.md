@@ -9,7 +9,7 @@ Each kind of work runs on a fixed model. The main session (Opus) plans, decides 
 | Running approved browser test cases for the `ui-tester` skill; one at a time | `ui-runner` (Sonnet, medium) |
 | Specs, tickets, long or new vault notes; approved Google Docs writes (stated in the brief) | `writer` (Sonnet) |
 
-No subagent runs on Opus. Never spawn `general-purpose`, `claude` or built-in `Explore`. Past incidents: `references/mistakes-history.md`.
+No subagent runs on Opus. Never spawn `general-purpose`, `claude` or built-in `Explore`.
 
 - Shell reads over several files (`cat`/`grep`/`find`/`diff`/`git show`) count as exploration. Every lookup ("how does X work", "where is X", "what was decided") starts with `explorer`, before web or MCP; its read order is in `agents/prompts/explorer.md`. Several unknowns → one `explorer` call. Ask the assigned agent for missing evidence; don't repeat its commands.
 - The main session reads only a non-code file it will edit (note, rule, config) and a command's own output, and writes small edits to notes, mistakes entries, config, rules and scratchpad files itself.

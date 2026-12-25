@@ -16,4 +16,5 @@ Before writing any new function, component, hook, or utility, **search for an ex
 
 - Two functions sharing 3+ lines of logic → extract a shared helper.
 - A new function where an existing one could take a parameter → extend the existing one.
+- Sharing code that raises: compare the exact exception class with what each caller catches. If they differ, share only the check and let each caller raise its own.
 - Repo-specific reuse patterns live in that repo's own `.claude/rules/`.

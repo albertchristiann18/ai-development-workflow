@@ -7,7 +7,8 @@ Each kind of information has exactly one home. Never keep a second copy; link to
 | Behaviour rules for Claude, all repos | `<ai-skills>/rules/*.md` (symlinked into `~/.claude/rules/`) |
 | Own procedures / workflows | `<ai-skills>/skills/`; third-party skills stay untouched |
 | Agents | `<ai-skills>/agents/` (prompts in `prompts/`, settings in `claude/` and `codex/`), including a generic `lookup`. A private `lookup` with company MCP servers goes in `~/.config/ai-skills/agents/lookup.md` (e.g. a symlink into `<information>`); the installer links it instead of generating the generic one |
-| Mistakes + what to do instead | `rules/mistakes.md`; repo-specific → `<information>/Mistakes.md` |
+| Mistakes: what to do instead | `rules/mistakes.md` or the hook, skill or prompt that owns the step; company-specific → `<information>/Mistakes.md` |
+| Mistakes: what happened | the private vault's `Mistakes History.md`, never this repo (`references/mistakes-process.md`) |
 | Repo-specific conventions | that repo's `CLAUDE.md` / `.claude/rules/` |
 | Topic knowledge: decisions, findings, in-progress state | notes in `<information>/` via `note` |
 | Anything Claude would "remember" | the vault, via `note`; auto-memory is off (`autoMemoryEnabled: false`), never write `~/.claude/projects/*/memory/` |

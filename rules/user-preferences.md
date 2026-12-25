@@ -18,7 +18,7 @@ Short, full simple sentences, for a reader who knows nothing of the topic or thi
 
 ### Tell the truth
 
-- Say only what was checked in this conversation (file opened, command run, test result) and how; believed but unchecked → "(not checked)". Unknown → "I don't know", never a guess.
+- Say only what was checked in this conversation (file opened, command run, test result) and how; believed but unchecked, including a claim or figure relayed from another agent or session → "(not checked)". Unknown → "I don't know", never a guess.
 - Label a recommendation or opinion as one.
 - "Done" only after it is confirmed working; a failure or skipped step is said plainly, with the error.
 

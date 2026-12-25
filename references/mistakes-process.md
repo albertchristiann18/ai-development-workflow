@@ -20,18 +20,19 @@ Hook/source-code fixes still use implementer and the normal repo gates.
 
 ## Locations
 
-Resolve `<information>` for the affected checkout using the shared knowledge map.
+What happened is private; what to do instead can be public.
 
-- Generic and personal-repo prevention rules: `rules/mistakes.md`.
-- Generic incident history:
-  <ai-skills>/references/mistakes-history.md
-- Company-specific prevention rules:
-  <information>/Mistakes.md
-- Company-specific incident history:
-  <information>/Mistakes History.md
+- Generic and personal-repo mistakes, whichever repo you were working in:
+  - history: `Mistakes History.md` in the vault resolved for the
+    `<ai-skills>` checkout (`~/.local/bin/resolve-information "<ai-skills>"`)
+  - prevention: this repo (see Prevention)
+- Company-specific mistakes, in the vault resolved for the affected checkout:
+  - history: `<information>/Mistakes History.md`
+  - prevention: `<information>/Mistakes.md`
 
-ai-development-workflow is public. Do not put company internals, hosts, services,
-repositories, tables, tickets, people, secrets or PII there. Local vault
+ai-development-workflow is public. Never put an incident story there: only the
+resulting instruction or hook, without company internals, hosts, services,
+repositories, tables, tickets, people, secrets or PII. Local vault
 folder paths are allowed. If the correct destination is unclear, ask.
 
 Keep history outside automatically loaded rules directories. Do not
@@ -40,6 +41,24 @@ automatically import it from CLAUDE.md or another rule.
 Private vault changes use /note maintenance with exact paths and
 established changes. Preserve the special files' formats; do not create
 an extra topic note merely because a mistake was logged.
+
+## Prevention
+
+Every logged mistake must change something that stops it happening again.
+Take the first form that fits:
+
+1. A hook or automated check, when a script can detect the mistake.
+2. The skill, agent prompt or template that owns the step where it happened.
+3. A path-scoped or topic rule in `rules/`.
+4. One line in `rules/mistakes.md`, only when nothing above owns it.
+
+If an existing instruction already covers it, the instruction failed: fix why
+it was missed (unclear, wrong place, not loaded). On a repeat after a text
+fix, move up to a stronger form instead of rewording it; if a hook cannot
+detect it, say so in the entry.
+
+The entry's `Fix:` names the changed file. "Fix: here" is not a fix. When no
+change is worth making, write `Fix: none` and the reason.
 
 ## Recording
 
@@ -50,9 +69,11 @@ an extra topic note merely because a mistake was logged.
 2. Check the active rules first. If the matching history entry is not
    known, use one bounded Haiku search before adding anything.
 
-3. For a new lesson, Opus establishes the correction. Sonnet records a
-   concise history entry and updates the canonical rule only when needed.
-   Reference that rule instead of copying the incident into several files.
+3. For a new lesson, Opus establishes the correction and picks its form
+   under Prevention. Record a concise history entry and make that change in
+   the same turn; a hook or other code change goes through `implementer`.
+   Insert new entries; never replace or drop an existing one, and check
+   `git diff` for removed lines before committing.
 
 4. For a known repeat, update the existing entry's occurrence count and
    last-seen date once per distinct incident. Add narrative only for new
@@ -74,7 +95,7 @@ Do not mark a repair verified without verification.
 Keep `rules/mistakes.md` under roughly 500 words. Move incident detail to
 history, not into another automatically loaded rule.
 
-Commit generic updates with the related ai-development-workflow work. Push only when
-the user has authorized those changes; approval for a different earlier
-change is insufficient. Private vault backup follows /note's existing
-authorization.
+Commit prevention changes with the related ai-development-workflow work. Push only
+when the user has authorized those changes; approval for a different earlier
+change is insufficient. Keep incident detail out of public commit messages too.
+History entries are vault changes and follow /note's existing authorization.
