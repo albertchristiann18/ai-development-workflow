@@ -64,7 +64,7 @@ Then wait with `--limit 0`, so the same limit does not fire again.
 
 Anything missing → ask the worker once for the missing part. Still missing → tell the user. Never clear on a guess.
 
-**Clear.**
+**Clear.** Never ask the user before clearing and sending the next command: starting the monitor already approves both (user, 2026-12-25). This also covers another session of the same project that sits idle after a complete hand-over with work left, for example one the user asks about. The conditions above still apply; if its status is `working` or its session ID has changed, someone already resumed it, so send nothing.
 1. Note the current session ID and log the next command first, so it survives a failure.
 2. `herdr agent prompt <pane> "/clear"`, without `--wait`: a clear may never show as working.
 3. After a few seconds run `status` again. Cleared = a different session ID and about 0 tokens. Check up to five times, a few seconds apart. Still the old ID → read the pane and tell the user. Never send `/clear` twice blindly.
