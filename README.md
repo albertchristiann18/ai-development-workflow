@@ -31,7 +31,6 @@ Run from the repo as `python3 <ai-skills>/hooks/<name>`; the installer renders `
 - `context-size-warn.py` — Claude and Codex (UserPromptSubmit); warns when context passes 150k tokens.
 - `git-read-autoapprove.py` — Claude only; auto-approves Bash commands made only of read-only git + safe utils.
 - `require-agent-model-tag.py` — Claude only; blocks `[model]` tags in Agent descriptions and catch-all agent types.
-- `slack-lookup-only-guard.py` — Claude only; denies the claude.ai Slack connector's tools to everyone except the `lookup` agent.
 - `statusline/codex-statusline.py --hook` — Codex only (SubagentStart/SubagentStop); feeds the status line.
 - Official hook contracts for Claude Code and Codex, with sources: `references/hooks.md`.
 
