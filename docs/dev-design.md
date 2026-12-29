@@ -24,6 +24,6 @@ The steps themselves are in `skills/dev/SKILL.md`; this file keeps only the reas
 ## Build and review
 
 - `implementer` writes all source code; no hook enforces this. `hooks/require-agent-model-tag.py` checks only agent types and the description tag.
-- The ponytail plugin's rules reach only `implementer` among the subagents, through `PONYTAIL_SUBAGENT_MATCHER`.
+- The ponytail plugin is off for Claude; `implementer` carries its core rules in `agents/prompts/implementer.md`.
 - `dev-review` has three axes: Standards, Spec and Security. Security adds a fixed baseline to Cloudflare's `security-audit` skill.
 - The full recorded regression runs once per feature, after the last ticket, not once per ticket.

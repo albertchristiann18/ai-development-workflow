@@ -57,7 +57,7 @@ What it does:
 - Generates `~/.claude/agents/<name>.md` from `agents/claude/*.md` + `agents/prompts/*.md`, and `~/.codex/agents/<name>.toml` from `agents/codex/*.toml` + `agents/prompts/*.md` (regular files, not links); fails if a prompt is missing or empty, a Claude file has no closing frontmatter, or a prompt contains `'''` (Codex).
 - Builds `~/.claude/settings.json`, `~/.codex/config.toml` and `~/.codex/hooks.json` by merging, later wins: **live file < repo template (`setup/{claude,codex}/*.template.*`) < local override**. Templates are rendered with `envsubst '$HOME'` only.
 - Creates empty local overrides in `~/.config/ai-skills/` if missing: `claude-settings.local.json`, `codex-config.local.toml`, `codex-hooks.local.json`.
-- The templates enable the ponytail plugin for both Claude and Codex. Claude only: its status band is hidden on first install (`/ponytail band on` shows it; stays your local choice).
+- The ponytail plugin is enabled for Codex and installed but off for Claude, to keep the main session small. `implementer` carries its core rules in `agents/prompts/implementer.md` (adapted from [ponytail](https://github.com/DietrichGebert/ponytail); licence in `THIRD_PARTY_NOTICES.md`). To use the plugin in Claude again, set `ponytail@ponytail` to `true` in `~/.config/ai-skills/claude-settings.local.json` and re-run the installer. Claude only: its status band is hidden on first install (`/ponytail band on` shows it; stays your local choice).
 - Claude: installs the ponytail plugin automatically (`claude plugin install ponytail@ponytail --marketplace DietrichGebert/ponytail`, needs Claude Code 2.1.292+) when the `claude` CLI exists and `claude plugin list` does not show it. `enabledPlugins` alone does not install it. A failure only warns.
 - Codex (manual, no documented CLI install): open `/plugins` in Codex and install `ponytail` from the `ponytail` marketplace, then start a new session.
 
@@ -94,7 +94,7 @@ Not installed by the script (do these by hand):
 
 New dependency (flagged): `tomli-w`, to write TOML. The installer pulls it on the fly (`uv run --no-project --with tomli-w`); nothing is installed globally. Tests: `uv run --no-project --with tomli-w --with pytest pytest setup/test_merge_config.py`.
 
-The Claude settings template sets `PONYTAIL_SUBAGENT_MATCHER` to `^implementer$`, so among subagents only `implementer` gets the ponytail plugin's rules. Restart Claude Code and Codex after installing.
+The Claude settings template sets `PONYTAIL_SUBAGENT_MATCHER` to `^implementer$`, so if you turn the ponytail plugin on, only `implementer` among the subagents gets its rules. Restart Claude Code and Codex after installing.
 
 ## Known gaps
 

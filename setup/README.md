@@ -26,7 +26,7 @@ git clone <this-repo-url> <ai-skills>
 - Skills: Claude gets every `skills/*/`; Codex gets only `session-handover`, `intent-check`, `ui-stories`, `ui-tester` and `workflow-monitor` from this repo, plus the third-party skills below.
 - Generated `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, the status lines, and merged `settings.json`, `config.toml` and `hooks.json`.
 - Third-party skills, each skipped when already present:
-  - the ponytail plugin (Claude only; Codex needs a manual `/plugins` install),
+  - the ponytail plugin (Claude only, installed but off; Codex needs a manual `/plugins` install),
   - Matt Pocock's skills (`npx -y skills add mattpocock/skills -g -a <claude-code|codex> -s '*' -y`, once per chosen tool). Skipped for both tools once `~/.agents/.skill-lock.json` lists the source; to add a second tool later, run the command by hand,
   - Cloudflare's security-audit skill (cloned to `~/.config/ai-skills/vendor/`, copied into each tool's `skills/`),
   - the humanizer and doc-coauthoring skills (downloaded to `~/.config/ai-skills/vendor/writer-skills/`, the generated `writer` agent, for both tools, lists their paths and reads them only for specs, tickets, TDDs and PRDs; never committed),
