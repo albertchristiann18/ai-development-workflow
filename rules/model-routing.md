@@ -9,12 +9,12 @@ Each kind of work runs on a fixed model. The main session (Opus) plans, decides 
 | Running approved browser test cases for the `ui-tester` skill; one at a time | `ui-runner` (Sonnet, medium) |
 | Specs, tickets, long or new vault notes; approved Google Docs writes (stated in the brief) | `writer` (Sonnet) |
 
-No subagent runs on Opus. Never spawn `general-purpose`, `claude` or built-in `Explore`.
+Spawn only these agents, never `general-purpose`, `claude` or built-in `Explore`. No subagent runs on Opus.
 
-- Shell reads over several files (`cat`/`grep`/`find`/`diff`/`git show`) count as exploration. Every lookup ("how does X work", "where is X", "what was decided") starts with `explorer`, before web or MCP; its read order is in `agents/prompts/explorer.md`. Several unknowns → one `explorer` call. Ask the assigned agent for missing evidence; don't repeat its commands.
+- Shell reads over several files (`cat`/`grep`/`find`/`diff`/`git show`) count as exploration. Every lookup ("how does X work", "where is X", "what was decided") starts with `explorer`, before web or MCP. Ask the assigned agent for missing evidence; don't repeat its commands.
 - The main session reads only a non-code file it will edit (note, rule, config) and a command's own output, and writes small edits to notes, mistakes entries, config, rules and scratchpad files itself.
-- Test loop: `implementer` writes tests, `explorer` runs them and returns pass/fail plus failing output, red goes back to `implementer`.
-- Red run: collect the failures of all checks first. The main session then finds the causes, tells the user in a short list what will be fixed, and sends `implementer` one brief with all the fixes, without waiting for a reply. `explorer` re-runs the checks afterwards.
+- Test loop: `implementer` writes tests, `explorer` runs them and returns pass/fail plus failing output.
+- Red run: collect the failures of all checks first. The main session finds the causes, tells the user in a short list what will be fixed, and sends `implementer` one brief with all the fixes, without waiting for a reply. `explorer` then re-runs the checks.
 - No `[model]` tag in an Agent `description`.
 - A main session on Sonnet may edit code directly; still use `explorer` for exploration and test runs.
 
