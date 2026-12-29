@@ -108,6 +108,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "mcp__claude_ai_Slack__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 <ai-skills>/hooks/slack-lookup-only-guard.py",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
