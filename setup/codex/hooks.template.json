@@ -18,6 +18,10 @@
           {
             "command": "python3 <ai-skills>/hooks/commit-message-guard.py",
             "type": "command"
+          },
+          {
+            "command": "python3 <ai-skills>/hooks/sensitive-file-guard.py",
+            "type": "command"
           }
         ],
         "matcher": "Bash"

@@ -92,6 +92,8 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
 
 ### 5. Aggregate
 
+Stacked PR: before calling something missing a bug, check the planning tickets for a later stacked PR that adds it.
+
 Present the three reports under `## Standards`, `## Spec` and `## Security` headings, verbatim or lightly cleaned. Keep each **Could not judge** list. Do **not** merge or rerank findings — the axes are deliberately separate (see _Why separate axes_).
 
 **Hard** findings, for callers that gate on them: a documented-standard breach, Speculative Generality or a hard UI finding from step 3 (Standards); a missing or incorrect requirement, or scope creep (Spec); a confirmed critical, high or medium finding, or any **Block** row of the security baseline (Security). Everything else — other baseline smells, security-baseline **Flag** rows, low/informational security findings, unconfirmed leads — is a judgement call.

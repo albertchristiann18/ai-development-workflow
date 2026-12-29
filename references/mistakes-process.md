@@ -50,7 +50,14 @@ Take the first form that fits:
 1. A hook or automated check, when a script can detect the mistake.
 2. The skill, agent prompt or template that owns the step where it happened.
 3. A path-scoped or topic rule in `rules/`.
-4. One line in `rules/mistakes.md`, only when nothing above owns it.
+4. The always-loaded file (`rules/mistakes.md`, or `<information>/Mistakes.md`
+   for company-specific ones): last resort, only for a judgment mistake that no
+   script can detect and no skill, prompt or scoped rule owns. Widen an existing
+   line there before adding one.
+
+A path-scoped rule loads only when the session itself opens a matching file. The
+main session delegates code reads, so a rule it needs while answering does not
+fit form 3; use form 2 or 4.
 
 If an existing instruction already covers it, the instruction failed: fix why
 it was missed (unclear, wrong place, not loaded). On a repeat after a text
@@ -92,7 +99,8 @@ History entries contain a title, actor, dates, concise incident, corrective
 rule/reference, safe evidence, occurrence count and current status.
 Do not mark a repair verified without verification.
 
-Keep `rules/mistakes.md` under roughly 500 words. Move incident detail to
+Keep `rules/mistakes.md` under roughly 150 words and `<information>/Mistakes.md`
+under roughly 250. Move incident detail to
 history, not into another automatically loaded rule.
 
 Commit prevention changes with the related ai-development-workflow work. Push only

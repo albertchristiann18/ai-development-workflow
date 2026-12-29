@@ -57,7 +57,7 @@ In Claude Code the supervisor session runs on Sonnet: it only watches and passes
 
 `herdr agent prompt <pane> "From the workflow-monitor supervisor: context is past the limit. The user already approved saving the notes and the hand-over, so don't ask. Finish the current step, start nothing new, wait for running background work, save everything to files, then run session-handover. Commit, push your ticket branch and open its PR without waiting when the repo's rules allow it; never merge or push to a code repo's default branch. The user also approved committing and pushing this work's own note files to the private <information> repo, following the note skill's publishing steps, so do that without asking. List anything that still needs the user in the notes and still hand over. End with 'Safe to clear' and the exact next command, or 'No next step'."`
 
-Then wait with `--limit 0`, so the same limit does not fire again.
+Then wait with `--limit 0 --idle-for 45`, so the same limit does not fire again and the hand-over is picked up quickly (the default is 120s). Keep exactly one watcher running. Pick the hand-over up without being asked; when the user says it is ready, check at once.
 
 **Clear only when all of these are true:**
 - the status is `idle` or `done`, and nothing is running in its background

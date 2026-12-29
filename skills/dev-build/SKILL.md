@@ -121,7 +121,9 @@ Only when the review is clean (no hard finding left, apart from ones dropped wit
 every **Could not judge** item is settled through `explorer` or listed for the user in step 5:
 
 1. Have `explorer` (Haiku) run the target repo's full gate (from its `CLAUDE.md` / rules), with
-   the tool's directory flag — never `cd` in. Never commit on red. Red → find the root cause with
+   the tool's directory flag — never `cd` in. Use the same command and scope as CI. It passed only
+   when the finished command's own exit code says so: a report that hedges or says work is still
+   running → run that step again. Never commit on red. Red → find the root cause with
    `~/.claude/skills/diagnosing-bugs/SKILL.md`, then send `implementer` the cause and the output.
    **Maximum 2 gate fixes**; still red → stop, show the output and what was tried, and ask the user.
    A gate fix that changed code → re-run `dev-review` (§3–4), then the gate, before committing.

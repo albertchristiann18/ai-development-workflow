@@ -96,6 +96,23 @@
             "type": "command",
             "command": "python3 <ai-skills>/hooks/commit-message-guard.py",
             "if": "Bash(git *)"
+          },
+          {
+            "type": "command",
+            "command": "python3 <ai-skills>/hooks/sensitive-file-guard.py"
+          },
+          {
+            "type": "command",
+            "command": "python3 <ai-skills>/hooks/shell-habits-guard.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 <ai-skills>/hooks/sensitive-file-guard.py"
           }
         ]
       },
@@ -105,6 +122,18 @@
           {
             "type": "command",
             "command": "python3 <ai-skills>/hooks/require-agent-model-tag.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 <ai-skills>/hooks/broken-link-warn.py",
             "timeout": 10
           }
         ]

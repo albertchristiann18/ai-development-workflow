@@ -26,7 +26,10 @@ into this repo, and hooks run straight from the repo; other repos get nothing ad
 Run from the repo as `python3 <ai-skills>/hooks/<name>`; the installer renders `<ai-skills>` into the live configs.
 - `no-cd-guard.py` — Claude and Codex; denies a `cd` anywhere in a Bash command.
 - `no-shell-var-guard.py` — Claude and Codex; denies standalone shell variable assignments.
-- `no-destructive-git-guard.py` — Claude and Codex; denies destructive git commands.
+- `no-destructive-git-guard.py` — Claude and Codex; denies destructive git commands and `git commit -a` with a path.
+- `sensitive-file-guard.py` — Claude (Bash, Read) and Codex (Bash); denies printing WireGuard files, files in `.ssh` that may be private keys, and `.env` files.
+- `shell-habits-guard.py` — Claude only; denies local `go install` without `-C` and temp writes to `/tmp`.
+- `broken-link-warn.py` — Claude only (PostToolUse); warns about installed symlinks into this repo that broke.
 - `commit-message-guard.py` — Claude and Codex; checks the commit-message format.
 - `context-size-warn.py` — Claude and Codex (UserPromptSubmit); warns when context passes 150k tokens.
 - `git-read-autoapprove.py` — Claude only; auto-approves Bash commands made only of read-only git + safe utils.
