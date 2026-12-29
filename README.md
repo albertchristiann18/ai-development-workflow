@@ -87,6 +87,7 @@ Not installed by the script (do these by hand):
   `~/.local/bin/resolve-information "<checkout-root>"` prints `<information>`. See `rules/knowledge-map.md` for scope naming.
 - Codex: the status-line MCP server and its `--hook` entries run through `uv run --no-project --python 3.12 python` (the status line needs 3.8 or newer; a bare `python3` can be older); the guard hooks use plain `python3`. Edit `setup/codex/config.template.toml` and `hooks.template.json` if you want other interpreters. See `statusline/README.md` for turning the status line on in Codex.
 - Plugin choices (`enabledPlugins` beyond the official ones, marketplaces) stay in the live file.
+- Blocked connectors: `deniedMcpServers` in `~/.claude/settings.json` is not in the template. On a new laptop, copy that list from the old one, or connectors linked to your Claude account may load again.
 
 New dependency (flagged): `tomli-w`, to write TOML. The installer pulls it on the fly (`uv run --no-project --with tomli-w`); nothing is installed globally. Tests: `uv run --no-project --with tomli-w --with pytest pytest setup/test_merge_config.py`.
 
