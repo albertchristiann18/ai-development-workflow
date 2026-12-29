@@ -20,7 +20,7 @@ into this repo, and hooks run straight from the repo; other repos get nothing ad
 - `model-routing.md` — tells the main session when to delegate.
 - `shell-and-git.md` — never `cd`; directory flags; which git commands auto-approve, prompt, or are denied.
 - `code-reuse.md` — search for an existing helper before writing a new one.
-- `context-files.md` — size budgets for `CLAUDE.md`, `SKILL.md`, rules, agents.
+- `context-files.md` — size budgets for `CLAUDE.md`, `SKILL.md`, rules, agents; homes for the setup's own files.
 
 **Hooks** (`hooks/`)
 Run from the repo as `python3 <ai-skills>/hooks/<name>`; the installer renders `<ai-skills>` into the live configs.

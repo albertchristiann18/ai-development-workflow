@@ -208,7 +208,7 @@ the user to approve it.
 Capture the spec link and:
 `/dev <Feature>: spec draft, awaiting approval`.
 
-Ask the user to approve the complete spec.
+Ask the user to approve the complete spec. First explain the problem in everyday words and list each material change (for a revision: since the last approved version), what users will see or do differently, and why it is needed, complete enough to approve without opening the draft. Check that the summary matches the spec, that tickets cover the approved changes, and that build verification checks the same user-facing behavior. If that behavior needs to change, revise the spec and get approval before building the change.
 
 - Approved → save `Status: approved`, then §7.
 - Changes requested → revise and ask again.
