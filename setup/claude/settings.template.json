@@ -175,5 +175,6 @@
         "repo": "DietrichGebert/ponytail"
       }
     }
-  }
+  },
+  "skillListingMaxDescChars": 250
 }
