@@ -7,14 +7,14 @@ description: Save unsaved work and give the user the three-part hand-over (summa
 
 A session is one conversation's context window; `/clear` discards it and gives the next ticket a clean budget once the session budget (`<ai-skills>/rules/user-preferences.md`) says to hand over.
 
-## When to offer
+## When to hand over
 
-- **A ticket or `/dev` stage finishes and more work remains** → apply the session budget in `<ai-skills>/rules/user-preferences.md`: context under ~100k → save its checkpoint and continue with the next one in this session, no hand-over; ~100k or more → offer the hand-over.
-- **Work looks finished** → end the reply by asking once: "Is everything done? I can write the notes and give the hand-over."
-- **Context past ~150k** (the `context-size-warn.py` hook says so), even mid-task, in a main session → end the reply by asking once: "Context is past 150k. May I save the notes and give the hand-over so you can `/clear`?" Every turn re-sends the whole context, so long sessions burn the weekly limit (2026-12-09 check: Opus turns averaged ~142k). Prefer this over `/compact`: the vault and graphify output rebuild context; a compact summary can drop unsaved findings.
-- Finalized changes in `ai-development-workflow` or `<information>` → ask the publish question from `~/.claude/rules/shell-and-git.md` instead of the generic question above.
+- **A ticket or `/dev` stage finishes and more work remains** → apply the session budget in `<ai-skills>/rules/user-preferences.md`: context under ~100k → save its checkpoint and continue with the next one in this session, no hand-over; ~100k or more → hand over.
+- **Work looks finished** → hand over.
+- **Context past ~150k** (the `context-size-warn.py` hook says so), even mid-task, in a main session → hand over. Every turn re-sends the whole context, so long sessions burn the weekly limit (2026-12-09 check: Opus turns averaged ~142k). Prefer this over `/compact`: the vault and graphify output rebuild context; a compact summary can drop unsaved findings.
+- Finalized changes in `ai-development-workflow` or `<information>` → ask the publish question from `~/.claude/rules/shell-and-git.md`.
 
-Yes → do the steps below. When the publish question replaces the hand-over offer, a yes triggers the hand-over after publication is verified. The same closing reply must include all three parts, including the exact resume command if work remains. No → keep working.
+Don't ask whether to hand over (pre-approved, `<ai-skills>/rules/user-preferences.md`); do the steps below. After a yes to the publish question, hand over once publication is verified. The same closing reply must include all three parts, including the exact resume command if work remains.
 
 ## Steps
 
@@ -23,7 +23,7 @@ Never just say "use a fresh session". This applies to any suggestion to restart,
 1. Persist anything living only in the transcript: unwritten findings, decisions not in their file, unsaved edits (vault via `note`, files, commits the user approved).
    Also log the session's intent: follow the `intent-check` skill's hand-over mode, one entry per distinct request not yet logged this session.
 2. If the session still holds something needed, say so and do not suggest clearing.
-   **Anything still waiting on the user (an approval, a decision, uncommitted notes) or on a running check → no hand-over yet.** Ask that one question alone, or wait for the check, finish the work, then hand over. A hand-over never contains a question.
+   **Anything still waiting on the user (an approval, a decision, uncommitted notes) or on a running check, background work or a supervised worker mid-step → no hand-over yet.** Ask that one question alone, or wait, finish the work, then hand over. A hand-over never contains a question.
    - Reread the user's last messages for anything still open (an unanswered "why", "still curious"). Answer it first or make it the next step.
    - List each finding of the session and check which file holds it before saying it is all saved.
    - Changes in `ai-development-workflow` or `<information>` → "Safe to clear" only after the publish question is answered and the push has succeeded. The batch includes untracked files that the changed files link to. Work that ends in a push or merge → run this check after the last one.

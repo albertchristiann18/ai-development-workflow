@@ -54,7 +54,7 @@ def main():
             "hookEventName": "UserPromptSubmit",
             "additionalContext": (
                 f"Context size: ~{size // 1000}k tokens (past the {THRESHOLD // 1000}k hand-over threshold). "
-                "End this reply by offering to save the notes and give the hand-over (skill `session-handover`) "
+                "Hand over without asking (skill `session-handover`), after any work in progress is safely saved, "
                 "so the user can /clear."),
         }}))
     except Exception:
