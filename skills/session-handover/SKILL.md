@@ -24,6 +24,7 @@ Never just say "use a fresh session". This applies to any suggestion to restart,
    Also log the session's intent: follow the `intent-check` skill's hand-over mode, one entry per distinct request not yet logged this session.
 2. If the session still holds something needed, say so and do not suggest clearing.
    **Anything still waiting on the user (an approval, a decision, uncommitted notes) or on a running check, background work or a supervised worker mid-step → no hand-over yet.** Ask that one question alone, or wait, finish the work, then hand over. A hand-over never contains a question.
+   Exception: the `workflow-monitor` supervisor asked for this hand-over → list the open questions in the work's notes and hand over; the supervisor keeps them and asks the user. Running checks and background work are still waited for.
    - Reread the user's last messages for anything still open (an unanswered "why", "still curious"). Answer it first or make it the next step.
    - List each finding of the session and check which file holds it before saying it is all saved.
    - Changes in `ai-development-workflow` or `<information>` → "Safe to clear" only after the publish question is answered and the push has succeeded. The batch includes untracked files that the changed files link to. Work that ends in a push or merge → run this check after the last one.

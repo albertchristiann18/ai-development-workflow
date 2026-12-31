@@ -274,7 +274,7 @@ Use this skill as a working discipline, not just advice. When editing UI:
 6. Keep user-facing updates short. Don't expose long private design monologues — surface the useful recommendation or decision.
 
 ## Suggest + Ask
-Lead with exploration and recommendation, then confirm:
+Lead with exploration and recommendation. Confirm only when the direction is ambiguous or costly to change; otherwise state it and build:
 
 ```
 Domain:     [5+ concepts from the product's world]
@@ -284,7 +284,7 @@ Rejecting:  [default 1] → [alternative], [default 2] → [alternative], [defau
 Direction:  [approach connecting to the above]
 ```
 
-Then ask: "Does that direction feel right?" If an inline render tool is available, render a live specimen of the direction in the same message — show the palette, type, and signature, don't just name them.
+When confirming, ask: "Does that direction feel right?" If an inline render tool is available, render a live specimen of the direction in the same message — show the palette, type, and signature, don't just name them.
 
 ## Build flow
 - **If `<information>/design_systems/<repo-name>.md` exists:** read it and apply — decisions are made.

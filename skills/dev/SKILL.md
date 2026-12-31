@@ -114,7 +114,8 @@ Big:
 5. When charting is complete, set `Status: charted`, save the map and
    decision tickets, and capture:
    `/dev <Feature>: plan — map charted`.
-6. Stop with §12.
+6. Apply the session budget: under it, continue with §5 in this
+   session; otherwise §12.
 
 ## 4. Small path
 
@@ -326,19 +327,18 @@ Retarget the child PR to the repo base as required:
 Remove Stacked on only after the required branch, push and PR-base changes
 succeed. Otherwise preserve the pending action and blocker.
 
-Stack maintenance consumes this session's one build-ticket slot.
+When stack maintenance is finished, continue with §8.4.
 
-### 8.4 Checkpoint and stop
+### 8.4 Checkpoint
 
 Save ticket state, owner, branch/worktree, verification outcome, next
 step and blockers. At a normal handoff, mark the claim available for the
 next session while preserving its claimed status and checkpoint.
 
 Capture material decisions and `N of M tickets done` through §11.
-Then §12.
 
-Start another build ticket in this session only under the session
-budget, after this one's checkpoint is saved.
+Then apply the session budget: under it, start the next eligible build
+ticket in this session; otherwise §12.
 
 ### 8.5 Regression
 

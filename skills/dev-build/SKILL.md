@@ -6,7 +6,8 @@ description: Build one /dev ticket end to end in a single session — delegate t
 # Dev Build (one ticket = one repo)
 
 Work one ticket through implement → review → commit (→ PR, if the repo's rules say so). You are the orchestrator in the
-main session; you do NOT write code yourself — you delegate to `implementer`.
+main session; you do NOT write code yourself — you delegate to `implementer`, also when the
+main session runs on Sonnet.
 
 **Input**, one of:
 

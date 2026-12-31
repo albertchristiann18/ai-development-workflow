@@ -74,7 +74,7 @@ Anything missing → ask the worker once for the missing part. Still missing →
 2. `herdr agent prompt <pane> "/clear"`, without `--wait`: a clear may never show as working.
 3. After a few seconds run `status` again. Cleared = a different session ID and about 0 tokens. Check up to five times, a few seconds apart. Still the old ID → read the pane and tell the user. Never send `/clear` twice blindly.
 
-**Continue.** Send the exact next command with `herdr agent prompt <pane> "<command>" --wait --until working --timeout 60000`. An error or timeout does not prove that it was not delivered: check `status` and the pane before sending again. Then go back to Wait.
+**Continue.** Send the exact next command with `herdr agent prompt <pane> "<command>" --wait --until working --timeout 60000`. An error or timeout does not prove that it was not delivered: check `status` and the pane before sending again. Then go back to Wait. Send it at once: never hold a command back for a usage limit to reset, however near full it is (user, 2026-12-30).
 
 ## Questions
 
@@ -117,4 +117,4 @@ Your own context past the limit → don't ask. Keep watching, with your one watc
 
 ## Not tried yet
 
-Two things are untested: sending `/clear` through `herdr`, and running `herdr` from inside the Codex sandbox. Before the first use on real work, try hand-over, clear and continue on a throwaway session. Remove this section once both work.
+Running `herdr` from inside the Codex sandbox is untested. Before the first use from Codex on real work, try hand-over, clear and continue on a throwaway session. Remove this section once it works. (In Claude Code, clearing and continuing through `herdr` works in real runs.)

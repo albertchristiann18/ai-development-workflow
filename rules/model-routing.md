@@ -16,6 +16,6 @@ Spawn only these agents, never `general-purpose`, `claude` or built-in `Explore`
 - Test loop: `implementer` writes tests, `explorer` runs them and returns pass/fail plus failing output.
 - Red run: collect the failures of all checks first. The main session finds the causes, tells the user in a short list what will be fixed, and sends `implementer` one brief with all the fixes, without waiting for a reply. `explorer` then re-runs the checks.
 - No `[model]` tag in an Agent `description`.
-- A main session on Sonnet may edit code directly; still use `explorer` for exploration and test runs.
+- A main session on Sonnet may edit code directly, except in a `/dev` build, which always goes through `implementer`; still use `explorer` for exploration and test runs.
 
 Hooks enforce the description tag and the agent types: `require-agent-model-tag.py`. Code routing is instruction-only.
