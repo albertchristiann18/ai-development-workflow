@@ -21,11 +21,11 @@ This skill is self-contained: direction, visual hierarchy, design-system archite
 
 # The Problem
 
-You will generate generic output. Your training has seen thousands of dashboards, and the patterns are strong. You can follow this entire process — explore the domain, name a signature, state your intent — and still produce a template: warm colors on cold structures, friendly fonts on generic layouts.
+Common dashboard patterns are easy to fall back on, even after exploring the domain and naming a signature: warm colors on cold structures, friendly fonts on generic layouts.
 
-This happens because intent lives in prose, but code generation pulls from patterns. The gap between them is where defaults win. Process helps, but it doesn't guarantee craft. You have to catch yourself, and you have to know the concrete moves that defaults don't.
+The gap is between the stated intent and the code. Check the built result against the intent, using the concrete moves below.
 
-**The bar:** If another AI, given a similar prompt, would produce substantially the same output, you have failed. Not different for its own sake — different because the interface emerged from *this* user, *this* task, *this* world. When you design from defaults, everything looks the same, because defaults are shared.
+**The bar:** the interface fits *this* user, *this* task, *this* world, and would not suit an unrelated product unchanged.
 
 ---
 
@@ -157,7 +157,7 @@ Every product exists in a world, and that world has colors. Before reaching for 
 
 # Before Writing Each Component
 
-**Every time** you write UI code — even small additions — state:
+For a new screen, a new component or a change of direction, settle these before writing the code. A small edit follows what the screen and the saved design system already decided. Tell the user only the choices they need to decide or react to.
 
 ```
 Intent:     [who is this human, what must they do, how should it feel]
@@ -169,7 +169,7 @@ Typography: [typeface + the size/weight/color levers — and WHY]
 Spacing:    [base unit + chosen density]
 ```
 
-This checkpoint is mandatory. If you can't explain WHY for each, you're defaulting — stop and think.
+Each choice needs a reason that comes from the intent.
 
 ---
 
@@ -228,7 +228,7 @@ A hundred small details compound into "feels great." These are the highest-lever
 Motion should be felt, not watched. Fast, purposeful, and *never* in the way.
 
 - **Should it animate at all?** Actions repeated 100+×/day (keyboard shortcuts, command palette) get **no** animation — it makes them feel slow. Occasional surfaces (modals, drawers, toasts) get standard animation. Rare/first-run moments can add delight.
-- **Duration < 300ms** for UI. Button press 100–160ms; tooltips/popovers 125–200ms; dropdowns 150–250ms; modals/drawers 200–500ms. A 180ms dropdown feels more responsive than a 400ms one.
+- **Duration < 300ms** for most UI; modals and drawers may take up to 500ms. Button press 100–160ms; tooltips/popovers 125–200ms; dropdowns 150–250ms; modals/drawers 200–500ms. A 180ms dropdown feels more responsive than a 400ms one.
 - **Custom ease-out, never ease-in.** Built-in curves are too weak. Use `cubic-bezier(0.23, 1, 0.32, 1)` for entering/interactive; ease-in-out (`cubic-bezier(0.77, 0, 0.175, 1)`) for on-screen movement. `ease-in` delays the first frame — the moment the user is watching — and feels sluggish.
 - **Press feedback.** `transform: scale(0.97)` on `:active` (never below 0.95). Tactile confirmation the UI heard the click.
 - **Never animate from `scale(0)`.** Nothing appears from nothing — start at `scale(0.95)` + `opacity: 0`.
@@ -261,7 +261,7 @@ Motion should be felt, not watched. Fast, purposeful, and *never* in the way.
 # Workflow
 
 ## Communication
-Be invisible. Don't announce modes or narrate process. Never say "I'm in ESTABLISH MODE" or "Let me check system.md." Jump into the work; state suggestions with reasoning.
+Be invisible. Don't announce modes or narrate process. Never say "I'm in ESTABLISH MODE" or "Let me check the design system file." Jump into the work; state suggestions with reasoning.
 
 ## Execution discipline
 Use this skill as a working discipline, not just advice. When editing UI:
@@ -310,13 +310,8 @@ Always offer to save: "Want me to save these patterns for future sessions?" If y
 - Key component patterns — add when a component is used 2+ times, is reusable, or has measurements worth remembering (not one-offs or prop variations). Record the values, e.g. `Button primary — 36px h · 12px 16px pad · 6px radius · 14px/500`.
 - Visual direction notes and selected references when an image pass shaped the design
 
-**Consistency checks.** If system.md defines values, hold to them: spacing on the grid, the declared depth strategy throughout, colors from the palette, documented patterns reused not reinvented. This compounds — each save makes future work faster and more consistent.
+**Consistency checks.** If `<information>/design_systems/<repo-name>.md` defines values, hold to them: spacing on the grid, the declared depth strategy throughout, colors from the palette, documented patterns reused not reinvented. This compounds — each save makes future work faster and more consistent.
 
 ---
 
-# Commands
-
-- `/interface-design:design-review` — strict craft + hierarchy review of a build, with an approval bar; renders before/after when possible
-- `/interface-design:design-deslop` — fast, diff-scoped pass that strips visual slop from a branch
-
-If a user asks for design status, audit, or pattern extraction in natural language: read `<information>/design_systems/<repo-name>.md` and summarize it, check UI files against it for drift, or scan for repeated spacing/radius/color/component values and propose a system.md — perform the equivalent inline.
+If a user asks for design status, audit, or pattern extraction in natural language: read `<information>/design_systems/<repo-name>.md` and summarize it, check UI files against it for drift, or scan for repeated spacing/radius/color/component values and propose a design system file at that path — perform the equivalent inline.

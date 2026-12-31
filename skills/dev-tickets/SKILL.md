@@ -57,13 +57,16 @@ Iterate until the user approves the breakdown.
 
 ### 5. Write the tickets file
 
-Write `<information>/development_planning/<slug>/tickets.md`: all tickets in dependency order (blockers first), each with its "Blocked by" listing the titles it depends on, every ticket `Status: open`. Use the template below.
+Write `<information>/development_planning/<slug>/tickets.md`: all tickets in dependency order (blockers first), each with its "Blocked by" listing the titles it depends on, every new ticket `Status: open`. Use the template below. The breakdown is approved at this point, so the file header says `Status: ready`. Updating an existing file → keep each ticket's status, checkpoint and PR link, and set the new spec revision.
 
 <tickets-file-template>
 
 # Tickets: <short name of the work>
 
 A one-line summary of what these tickets build. Spec: [spec.md](spec.md).
+
+Status: ready
+Spec revision: <Revision from the header of spec.md>
 
 Work the **frontier**: any `open` ticket whose blockers are all `done`. For a purely linear chain that means top to bottom.
 

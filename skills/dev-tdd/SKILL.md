@@ -43,4 +43,4 @@ Running as a subagent with no user to ask: the seams agreed at spec time (the sp
 
 ## Project commands
 
-Test, type-check, and lint commands come from the target repo's own `CLAUDE.md` / `.claude/rules/`. Run them with the tool's directory flag, never by `cd`-ing in (see `shell-and-git.md`). Single tests during red-green; the full suite once at the end (the `dev-build` gate re-runs it before commit).
+Test, type-check, and lint commands come from the target repo's own `CLAUDE.md` / `.claude/rules/`. Run them with the tool's directory flag, never by `cd`-ing in (see `shell-and-git.md`). If you may run tests: single tests during red-green, and the full suite once at the end (the `dev-build` gate re-runs it before commit). If you may not (the `implementer` agent): still write each test before its code, and give the exact command for each test in your report so the caller can have it run.
