@@ -27,11 +27,6 @@
       "ArtifactComments",
       "ArtifactData"
     ],
-    "ask": [
-      "Bash(git add:*)",
-      "Bash(git commit:*)",
-      "Bash(git push:*)"
-    ],
     "defaultMode": "auto"
   },
   "model": "opus",
